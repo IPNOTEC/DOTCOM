@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPNOTEC — NOiseless Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+[data-mode="dark"]{
+  --bg:#111315;--bg2:#161819;--bg3:#0D0F10;
+  --border:#1E2124;--border2:#252A2D;
+  --text:#E4E6E8;--muted:#555B62;--muted2:#3A3F45;
+  --tb-bg:rgba(17,19,21,.96);
+  --inp-bg:#0D0F10;--inp-border:#252A2D;
+  --hint-bg:#0D0F10;
+  --modal-bg:#111315;--modal-ov:rgba(7,7,9,.88);
+}
+[data-mode="light"]{
+  --bg:#F7F6F3;--bg2:#FFFFFF;--bg3:#ECEAE6;
+  --border:#DEDAD4;--border2:#CCC9C3;
+  --text:#111114;--muted:#888580;--muted2:#ADAAA4;
+  --tb-bg:rgba(247,246,243,.97);
+  --inp-bg:#FFFFFF;--inp-border:#CCC9C3;
+  --hint-bg:#F0EDE8;
+  --modal-bg:#FFFFFF;--modal-ov:rgba(240,238,234,.92);
+}
+:root{
+  --orange:#FF6900;--orange-lo:rgba(255,105,0,.10);--orange-xs:rgba(255,105,0,.05);
+  --green:#22C55E;--red:#EF4444;
+}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;transition:background .25s,color .25s;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sweep{to{left:100%}}
+@keyframes spinIn{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+
+/* ── TOPBAR ── */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--tb-bg);backdrop-filter:blur(20px);transition:background .25s;}
+.tb1{display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:50px;border-bottom:1px solid var(--border);}
+.tb-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:16px;letter-spacing:5px;color:var(--text);user-select:none;transition:color .2s;cursor:pointer;}
+.tb-logo:hover{color:var(--orange);}
+.tb-logo em{font-style:normal;color:var(--orange);}
+.tb-right{display:flex;align-items:center;gap:14px;}
+
+.mode-btn{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;}
+.mt-track{width:36px;height:20px;border-radius:10px;border:1px solid var(--border2);background:var(--bg3);position:relative;transition:background .25s,border-color .25s;flex-shrink:0;}
+.mt-thumb{position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:var(--orange);transition:transform .25s;}
+[data-mode="light"] .mt-thumb{transform:translateX(16px);}
+.mt-lbl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--muted);white-space:nowrap;transition:color .25s;}
+
+.tb-cta{background:transparent;border:1px solid rgba(255,105,0,.4);color:var(--orange);font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:3px;padding:8px 18px;cursor:pointer;transition:all .2s;}
+.tb-cta:hover{background:var(--orange-xs);border-color:var(--orange);}
+
+.tb2{display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:28px;background:rgba(255,105,0,.04);border-bottom:1px solid rgba(255,105,0,.1);}
+.tb2-l{display:flex;align-items:center;gap:10px;}
+.tb2-eye{font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(255,105,0,.45);letter-spacing:4px;}
+.tb2-sep{width:1px;height:12px;background:rgba(255,105,0,.2);}
+.tb2-name{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--orange);letter-spacing:5px;font-weight:700;}
+.tb2-desc{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted2);letter-spacing:3px;}
+
+/* ── STATS BAR ── */
+.stats-bar{position:fixed;top:78px;left:0;right:0;z-index:290;background:var(--tb-bg);border-bottom:1px solid var(--border);backdrop-filter:blur(20px);transition:background .25s;}
+.stats-bar-inner{max-width:860px;margin:0 auto;padding:0 28px;height:36px;display:flex;align-items:center;}
+.sb-item{display:flex;align-items:baseline;gap:7px;padding:0 22px;border-right:1px solid var(--border);}
+.sb-item:first-child{padding-left:0;}
+.sb-item:last-child{border-right:none;}
+.sb-n{font-family:'Bebas Neue',sans-serif;font-size:17px;color:var(--text);line-height:1;transition:color .25s;}
+.sb-l{font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--muted2);letter-spacing:3px;}
+.sb-note{font-family:'JetBrains Mono',monospace;font-size:6px;color:var(--orange);letter-spacing:2px;margin-left:2px;}
+
+/* ── PAGE ── */
+.page{max-width:860px;margin:0 auto;padding:152px 28px 90px;animation:fadeUp .45s ease both;}
+
+/* ── HERO ── */
+.hero{padding:56px 0 48px;border-bottom:1px solid var(--border);text-align:center;}
+.hero-eye{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:5px;margin-bottom:22px;display:flex;align-items:center;justify-content:center;gap:14px;}
+.hero-eye::before,.hero-eye::after{content:'';width:36px;height:1px;background:var(--border2);}
+.hero-eye em{font-style:normal;color:var(--orange);}
+.hero-brand{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(36px,8vw,72px);letter-spacing:8px;color:var(--text);line-height:1;margin-bottom:14px;transition:color .25s;}
+.hero-brand em{font-style:normal;color:var(--orange);}
+.hero-tag{font-family:'Bebas Neue',sans-serif;font-size:clamp(12px,2vw,17px);letter-spacing:7px;color:var(--muted);margin-bottom:26px;transition:color .25s;}
+.hero-sub{font-family:'DM Sans',sans-serif;font-size:14px;color:var(--muted);line-height:1.78;max-width:420px;margin:0 auto;}
+.hero-sub strong{color:var(--text);font-weight:500;}
+
+/* ── SEARCH ── */
+.srch-sec{padding:44px 0 36px;border-bottom:1px solid var(--border);}
+.srch-lbl{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted2);letter-spacing:4px;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.srch-lbl::after{content:'';flex:1;height:1px;background:var(--border);}
+.srch-bar{display:flex;align-items:center;background:var(--inp-bg);border:1px solid var(--inp-border);max-width:600px;transition:border-color .2s,box-shadow .2s;}
+.srch-bar:focus-within{border-color:rgba(255,105,0,.4);box-shadow:0 0 0 3px rgba(255,105,0,.05);}
+.srch-icon{padding:0 16px;color:var(--muted2);font-size:17px;flex-shrink:0;}
+.srch-inp{flex:1;background:none;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);padding:14px 0;letter-spacing:.2px;}
+.srch-inp::placeholder{color:var(--muted2);}
+.srch-btn{background:var(--orange);border:none;color:#fff;font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:3px;padding:0 24px;height:50px;cursor:pointer;flex-shrink:0;transition:background .15s;white-space:nowrap;position:relative;overflow:hidden;}
+.srch-btn::before{content:'';position:absolute;left:-100%;top:0;bottom:0;width:60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);animation:sweep 2.5s infinite;}
+.srch-btn:hover{background:#E85E00;}
+.srch-note{margin-top:9px;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted2);letter-spacing:2px;}
+.srch-note span{color:var(--orange);}
+
+/* ── RESULTS ── */
+.res-sec{padding:36px 0 0;}
+.res-lbl{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted2);letter-spacing:4px;margin-bottom:16px;}
+.res-lbl em{font-style:normal;color:var(--orange);}
+.res-list{display:flex;flex-direction:column;gap:1px;}
+.res-card{background:var(--bg2);border:1px solid var(--border);display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer;transition:border-color .15s,background .15s;}
+.res-card:hover{background:var(--bg3);border-color:var(--border2);}
+.res-dot{width:7px;height:7px;border-radius:1px;flex-shrink:0;}
+.res-dot.c-g{background:#22C55E;}
+.res-dot.c-b{background:#3B82F6;}
+.res-dot.c-o{background:#FF6900;}
+.res-main{flex:1;min-width:0;}
+.res-name{font-family:'DM Sans',sans-serif;font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.res-meta{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:.5px;margin-top:2px;}
+.res-city{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted2);letter-spacing:1px;white-space:nowrap;flex-shrink:0;}
+.res-arrow{color:var(--muted2);font-size:11px;margin-left:6px;}
+.no-res{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted2);padding:32px 0;letter-spacing:3px;}
+
+/* ── STATS ── */
+.stats-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:52px;}
+.stat-box{background:var(--bg2);padding:26px 20px;text-align:center;}
+.stat-n{font-family:'Bebas Neue',sans-serif;font-size:44px;color:var(--text);line-height:1;transition:color .25s;}
+.stat-l{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:4px;margin-top:6px;}
+.stat-note{font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--orange);letter-spacing:2px;margin-top:3px;}
+
+/* ── JOIN STRIP ── */
+.join-strip{margin-top:28px;background:var(--bg3);border:1px solid var(--border);padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.join-t{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--text);letter-spacing:2px;}
+.join-s{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:4px;}
+.join-s em{font-style:normal;color:var(--orange);}
+.join-btn{background:var(--orange);border:none;color:#fff;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:3px;padding:14px 32px;cursor:pointer;white-space:nowrap;transition:background .15s;flex-shrink:0;}
+.join-btn:hover{background:#E85E00;}
+
+/* ── FOOTER ── */
+.footer{position:fixed;bottom:0;left:0;right:0;z-index:200;background:var(--tb-bg);border-top:1px solid var(--border);padding:6px 0;display:flex;align-items:center;justify-content:center;transition:background .25s;}
+.power-tab{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:2px;color:var(--muted2);display:flex;align-items:center;gap:6px;}
+.power-tab em{font-style:normal;color:rgba(255,105,0,.45);}
+
+/* ── MODAL ── */
+.modal-ov{position:fixed;inset:0;z-index:500;background:var(--modal-ov);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;}
+.modal-ov.open{display:flex;}
+.modal{width:clamp(320px,90vw,468px);background:var(--modal-bg);border:1px solid var(--border2);position:relative;max-height:90vh;overflow-y:auto;animation:spinIn .22s ease both;}
+.modal::-webkit-scrollbar{width:3px;}
+.modal::-webkit-scrollbar-thumb{background:var(--border2);}
+.m-x{position:absolute;top:14px;right:16px;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--muted);cursor:pointer;z-index:10;transition:color .15s;}
+.m-x:hover{color:var(--text);}
+
+.ms{display:none;padding:28px;}
+.ms.active{display:block;animation:fadeUp .18s ease both;}
+.m-step{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--orange);letter-spacing:4px;margin-bottom:8px;}
+.m-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,5vw,44px);letter-spacing:2px;line-height:1;margin-bottom:8px;}
+.m-sub{font-family:'DM Sans',sans-serif;font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:22px;}
+.m-sep{height:1px;background:var(--border);margin:18px 0;}
+
+.mprog{display:flex;align-items:center;gap:6px;margin-bottom:22px;}
+.mp-d{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;font-family:'JetBrains Mono',monospace;border:1px solid;flex-shrink:0;}
+.mp-d.done{background:var(--green);border-color:var(--green);color:#fff;}
+.mp-d.cur{background:var(--orange);border-color:var(--orange);color:#fff;}
+.mp-d.todo{background:transparent;border-color:var(--border2);color:var(--muted2);}
+.mp-line{flex:1;height:1px;background:var(--border);}
+.mp-lbl{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:2px;color:var(--muted2);}
+.mp-lbl.cur{color:var(--text);}
+
+.fld{margin-bottom:18px;}
+.fld-lbl{display:block;font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--muted2);letter-spacing:4px;margin-bottom:7px;}
+.fld-inp{width:100%;background:var(--inp-bg);border:1px solid var(--inp-border);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;padding:12px 14px;outline:none;transition:border-color .2s,box-shadow .2s;}
+.fld-inp::placeholder{color:var(--muted2);}
+.fld-inp:focus{border-color:rgba(255,105,0,.4);box-shadow:0 0 0 3px rgba(255,105,0,.04);}
+.fst{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:1px;margin-top:5px;min-height:14px;}
+.fst.ok{color:var(--green);}
+.fst.err{color:var(--red);}
+
+.opt-row{display:flex;align-items:center;gap:9px;font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:2px;margin-bottom:14px;cursor:pointer;user-select:none;}
+.tog{width:30px;height:17px;border-radius:10px;background:var(--border2);position:relative;flex-shrink:0;transition:background .2s;}
+.tog::after{content:'';position:absolute;top:3px;left:3px;width:11px;height:11px;border-radius:50%;background:var(--muted);transition:all .2s;}
+.tog.on{background:rgba(255,105,0,.4);}
+.tog.on::after{transform:translateX(13px);background:var(--orange);}
+
+.blocked{background:var(--hint-bg);border:1px solid var(--border);border-left:2px solid var(--muted2);padding:10px 13px;margin-bottom:14px;font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:1px;line-height:1.8;}
+.blocked strong{letter-spacing:2px;}
+.demo-h{background:var(--hint-bg);border:1px solid var(--border);border-left:2px solid var(--orange);padding:10px 13px;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:1px;margin-bottom:18px;}
+.demo-h strong{color:var(--orange);}
+
+.otp-to{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:2px;margin-bottom:16px;}
+.otp-to strong{color:var(--orange);}
+.otp-boxes{display:flex;gap:7px;margin-bottom:14px;}
+.ob{width:50px;height:58px;background:var(--inp-bg);border:1px solid var(--inp-border);font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--text);display:flex;align-items:center;justify-content:center;font-weight:700;cursor:text;outline:none;transition:border-color .2s;flex-shrink:0;}
+.ob.filled{border-color:rgba(255,105,0,.5);}
+.ob.cur{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,105,0,.06);}
+input.otp-h{position:absolute;opacity:0;pointer-events:none;width:0;height:0;}
+.resend-row{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted2);letter-spacing:2px;margin-bottom:16px;}
+.resend-btn{color:var(--orange);cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+
+.id-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.id-card{border:1px solid var(--border2);padding:18px 12px;cursor:pointer;transition:all .2s;text-align:center;}
+.id-card:hover{border-color:rgba(255,105,0,.4);background:var(--orange-xs);}
+.id-card.sel{border-color:var(--orange);background:var(--orange-lo);}
+.id-icon{font-size:20px;margin-bottom:7px;}
+.id-title{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:2px;color:var(--text);}
+.id-sub{font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--muted);letter-spacing:1.5px;margin-top:5px;line-height:1.9;}
+
+.gstn-pre{display:none;background:var(--hint-bg);border:1px solid rgba(34,197,94,.2);padding:14px;margin-top:10px;animation:fadeUp .18s ease both;}
+.gstn-pre.show{display:block;}
+.gp-row{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--border);}
+.gp-row:last-child{border-bottom:none;}
+.gp-k{font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--muted2);letter-spacing:3px;}
+.gp-v{font-family:'DM Sans',sans-serif;font-size:12px;color:var(--text);font-weight:500;}
+.gp-ok{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:2px;padding:2px 8px;background:rgba(34,197,94,.08);color:var(--green);border:1px solid rgba(34,197,94,.22);}
+
+.vip-c{text-align:center;padding:8px 0;}
+.vip-url{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#DBA882;letter-spacing:3px;border:1px solid rgba(198,134,101,.3);padding:10px 20px;background:rgba(198,134,101,.05);margin-bottom:16px;}
+
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.pcard{border:1px solid var(--border2);padding:16px;cursor:pointer;transition:all .2s;text-align:center;}
+.pcard:hover{border-color:rgba(255,105,0,.4);background:var(--orange-xs);}
+.pcard.sel{border-color:var(--orange);background:var(--orange-lo);}
+.pcard-t{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;}
+.pcard-s{font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--muted);letter-spacing:2px;margin-top:4px;}
+
+.html-phil{border:1px solid rgba(255,105,0,.14);background:rgba(255,105,0,.03);padding:14px 16px;margin-bottom:16px;}
+.hp-eye{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:3px;color:rgba(255,105,0,.5);margin-bottom:8px;}
+.hp-body{font-family:'DM Sans',sans-serif;font-size:12px;color:var(--muted);line-height:1.85;}
+.hp-body strong{color:var(--text);}
+.hp-body em{font-style:normal;color:rgba(255,105,0,.8);}
+
+.succ-c{text-align:center;padding:8px 0;}
+.succ-ring{width:60px;height:60px;border-radius:50%;border:1px solid rgba(34,197,94,.35);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px;color:var(--green);}
+.succ-h{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:3px;margin-bottom:8px;}
+.succ-sub{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:2px;line-height:2;margin-bottom:20px;}
+.succ-node{display:flex;align-items:center;gap:10px;justify-content:center;padding:10px 14px;border:1px solid var(--border);background:var(--bg3);margin-bottom:16px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;}
+
+.btn-p{width:100%;background:var(--orange);border:none;color:#fff;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:4px;padding:14px;cursor:pointer;transition:background .15s;position:relative;overflow:hidden;}
+.btn-p::before{content:'';position:absolute;left:-100%;top:0;bottom:0;width:60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);animation:sweep 2.5s infinite;}
+.btn-p:hover:not(:disabled){background:#E85E00;}
+.btn-p:disabled{opacity:.32;cursor:not-allowed;}
+.btn-s{width:100%;background:transparent;border:1px solid var(--border2);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;padding:12px;cursor:pointer;transition:all .2s;margin-top:8px;}
+.btn-s:hover{border-color:var(--muted2);color:var(--text);}
+
+@media(max-width:640px){
+  .tb2-desc{display:none;}
+  .join-strip{flex-direction:column;align-items:flex-start;}
+  .id-cards,.pcards{grid-template-columns:1fr;}
+  .otp-boxes{gap:5px;}
+  .ob{width:44px;height:52px;font-size:19px;}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="tb1">
+    <div class="tb-logo">IPN<em>O</em>TEC</div>
+    <div class="tb-right">
+      <div class="mode-btn" onclick="toggleMode()">
+        <div class="mt-track"><div class="mt-thumb"></div></div>
+        <span class="mt-lbl" id="mode-lbl">DARK MODE</span>
+      </div>
+      <button class="tb-cta" onclick="openJoin()">⬤ JOIN NETWORK</button>
+    </div>
+  </div>
+  <div class="tb2">
+    <div class="tb2-l">
+      <span class="tb2-eye">POWERED BY</span>
+      <span class="tb2-sep"></span>
+      <span class="tb2-name">NOiseless Platform</span>
+      <span class="tb2-sep"></span>
+      <span class="tb2-desc">Umbrella for Startups &amp; MSMEs · India · Free</span>
+    </div>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <div class="stats-bar-inner">
+    <div class="sb-item"><span class="sb-n">12K+</span><span class="sb-l">NODES</span><span class="sb-note">VERIFIED</span></div>
+    <div class="sb-item"><span class="sb-n">38</span><span class="sb-l">CITIES</span></div>
+    <div class="sb-item"><span class="sb-n">0</span><span class="sb-l">NOISE</span><span class="sb-note">BY DESIGN</span></div>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-eye">// FREE &nbsp;<em>INDIA'S VERIFIED BUSINESS NETWORK</em>&nbsp; FREE //</div>
+    <div class="hero-brand">IPN<em>O</em>TEC</div>
+    <div class="hero-tag">NOISELESS PLATFORM FOR INDIA'S BUILDERS</div>
+
+  </div>
+
+  <div class="srch-sec">
+    <div class="srch-lbl">SEARCH THE NOISELESS NETWORK</div>
+    <div class="srch-bar">
+      <div class="srch-icon">⌕</div>
+      <input class="srch-inp" id="s-inp" type="text"
+        placeholder="Search founders, startups, cities, sectors…"
+        autocomplete="off"
+        oninput="doSearch()"
+        onkeydown="if(event.key==='Enter')doSearch()" />
+      <button class="srch-btn" onclick="doSearch()">SEARCH</button>
+    </div>
+    <div class="srch-note">Results are <span>verified nodes</span> only · Type to filter live</div>
+  </div>
+
+  <div class="res-sec">
+    <div class="res-lbl">// SHOWING <em id="res-count">15</em> VERIFIED NODES</div>
+    <div class="res-list" id="res-list"></div>
+  </div>
+
+  <div class="join-strip">
+    <div>
+      <div class="join-t">JOIN THE NETWORK</div>
+      <div class="join-s">Free forever · Phone OTP · <em>No fake profiles</em></div>
+    </div>
+    <button class="join-btn" onclick="openJoin()">PING TO JOIN →</button>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="power-tab">
+    IPNOTEC CORP &nbsp;<em>·</em>&nbsp; U63122KA2026OPC214615 &nbsp;<em>·</em>&nbsp; BENGALURU · INDIA
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-ov" id="modal-ov" onclick="ovClick(event)">
+  <div class="modal">
+    <div class="m-x" onclick="closeJoin()">✕ CLOSE</div>
+
+    <!-- PHONE -->
+    <div class="ms active" id="ms-phone">
+      <div class="m-step">// STEP 1 OF 3 · VERIFY PHONE</div>
+      <div class="m-h">YOUR<br>PHONE</div>
+      <div class="m-sub">Enter your mobile. We send a one-time OTP to verify.</div>
+      <div class="mprog">
+        <div class="mp-d cur">1</div><span class="mp-lbl cur">PHONE</span>
+        <div class="mp-line"></div>
+        <div class="mp-d todo">2</div><span class="mp-lbl">OTP</span>
+        <div class="mp-line"></div>
+        <div class="mp-d todo">3</div><span class="mp-lbl">PROFILE</span>
+      </div>
+      <div class="fld">
+        <label class="fld-lbl">MOBILE NUMBER (WITH COUNTRY CODE)</label>
+        <input class="fld-inp" id="ph-inp" type="tel" placeholder="+91 98765 43210"
+          autocomplete="tel" oninput="validatePhone(this.value)"
+          onkeydown="if(event.key==='Enter')submitPhone()" />
+        <div class="fst" id="ph-st"></div>
+      </div>
+      <div class="opt-row" onclick="toggleEmailOpt()">
+        <div class="tog" id="em-tog"></div>
+        <span>Also add a company email (optional)</span>
+      </div>
+      <div id="em-opt" style="display:none;">
+        <div class="blocked"><strong>NOT ACCEPTED :</strong><br>
+          gmail · yahoo · outlook · hotmail · rediffmail · icloud
+        </div>
+        <div class="fld">
+          <label class="fld-lbl">COMPANY EMAIL (OPTIONAL)</label>
+          <input class="fld-inp" id="em-inp" type="email" placeholder="you@yourcompany.com"
+            autocomplete="email" oninput="validateEmail(this.value)" />
+          <div class="fst" id="em-st"></div>
+        </div>
+      </div>
+      <div class="m-sep"></div>
+      <button class="btn-p" id="ph-btn" onclick="submitPhone()" disabled>SEND OTP →</button>
+    </div>
+
+    <!-- OTP -->
+    <div class="ms" id="ms-otp">
+      <div class="m-step">// STEP 2 OF 3 · VERIFY OTP</div>
+      <div class="m-h">CHECK<br>YOUR<br>PHONE</div>
+      <div class="mprog">
+        <div class="mp-d done">✓</div><span class="mp-lbl">PHONE</span>
+        <div class="mp-line"></div>
+        <div class="mp-d cur">2</div><span class="mp-lbl cur">OTP</span>
+        <div class="mp-line"></div>
+        <div class="mp-d todo">3</div><span class="mp-lbl">PROFILE</span>
+      </div>
+      <div class="otp-to">OTP SENT TO <strong id="otp-dest">—</strong></div>
+      <div class="demo-h">Demo mode · Use OTP: <strong>624159</strong></div>
+      <div class="otp-boxes" onclick="focusOTP()">
+        <div class="ob" id="ob0">_</div>
+        <div class="ob" id="ob1">_</div>
+        <div class="ob" id="ob2">_</div>
+        <div class="ob" id="ob3">_</div>
+        <div class="ob" id="ob4">_</div>
+        <div class="ob" id="ob5">_</div>
+      </div>
+      <input type="tel" id="otp-h" class="otp-h" maxlength="6" oninput="handleOTP(this.value)" />
+      <div class="resend-row">
+        Didn't receive it? &nbsp;
+        <span class="resend-btn" id="resend-btn" onclick="resendOTP()">RESEND IN <span id="r-timer">30</span>s</span>
+      </div>
+      <button class="btn-p" id="otp-btn" onclick="verifyOTP()" disabled>VERIFY OTP</button>
+      <button class="btn-s" onclick="showMs('ms-phone')">← CHANGE NUMBER</button>
+    </div>
+
+    <!-- IDENTITY -->
+    <div class="ms" id="ms-identity">
+      <div class="m-step">// STEP 3 OF 3 · YOUR PROFILE</div>
+      <div class="m-h">WHO ARE<br>YOU?</div>
+      <div class="m-sub">Join as a registered business or as an individual founder?</div>
+      <div class="mprog">
+        <div class="mp-d done">✓</div><span class="mp-lbl">PHONE</span>
+        <div class="mp-line"></div>
+        <div class="mp-d done">✓</div><span class="mp-lbl">OTP</span>
+        <div class="mp-line"></div>
+        <div class="mp-d cur">3</div><span class="mp-lbl cur">PROFILE</span>
+      </div>
+      <div class="id-cards">
+        <div class="id-card" id="id-reg" onclick="selId('reg')">
+          <div class="id-icon">🏢</div>
+          <div class="id-title">REGISTERED</div>
+          <div class="id-sub">Pvt Ltd · LLP · OPC<br>Section 8 · Trust<br>Sole Prop · HUF</div>
+        </div>
+        <div class="id-card" id="id-ind" onclick="selId('ind')">
+          <div class="id-icon">👤</div>
+          <div class="id-title">INDIVIDUAL</div>
+          <div class="id-sub">Founder · Freelancer<br>Consultant · Creator<br>Student Founder</div>
+        </div>
+      </div>
+      <button class="btn-p" id="id-btn" onclick="proceedId()" disabled>CONTINUE →</button>
+      <button class="btn-s" onclick="showMs('ms-otp')">← BACK</button>
+    </div>
+
+    <!-- GSTN -->
+    <div class="ms" id="ms-gstn">
+      <div class="m-step">// GSTIN LOOKUP · REGISTERED ENTITY</div>
+      <div class="m-h">GSTIN<br>LOOKUP</div>
+      <div class="m-sub">Enter your 15-digit GSTIN — we auto-fetch your entity details.</div>
+      <div class="fld">
+        <label class="fld-lbl">GSTIN (15-DIGIT)</label>
+        <input class="fld-inp" id="gstn-inp" type="text" placeholder="29AABCI1234A1Z5"
+          maxlength="15"
+          style="text-transform:uppercase;font-family:'JetBrains Mono',monospace;letter-spacing:2px;"
+          oninput="lookupGSTN(this.value)" autocomplete="off" spellcheck="false" />
+        <div class="fst" id="gstn-st"></div>
+      </div>
+      <div class="gstn-pre" id="gstn-pre"></div>
+      <div class="fld" style="margin-top:14px;">
+        <label class="fld-lbl">YOUR NAME (AUTHORISED REPRESENTATIVE)</label>
+        <input class="fld-inp" id="gstn-rep" type="text" placeholder="Full name" />
+      </div>
+      <div class="m-sep"></div>
+      <button class="btn-p" id="gstn-btn" onclick="submitGSTN()" disabled>CONFIRM &amp; JOIN →</button>
+      <button class="btn-s" onclick="showMs('ms-identity')">← BACK</button>
+    </div>
+
+    <!-- VIP (INDIVIDUAL) -->
+    <div class="ms" id="ms-vip">
+      <div class="vip-c">
+        <div style="font-size:32px;margin-bottom:12px;">🎫</div>
+        <div class="m-h">BOOK YOUR<br>FUTURE<br>TICKET</div>
+        <div class="m-sub" style="text-align:center;max-width:none;">
+          As an individual you are invited to<br>
+          <strong style="color:var(--orange);">IPNOTEC VIP</strong> — Future Platform<br>
+          for IP Networking &amp; Future Commerce.<br><br>
+          1,001 founding seats · ₹1,001 · Limited access
+        </div>
+        <div class="vip-url">www.ipnotec.vip</div>
+        <button class="btn-p" onclick="window.open('https://www.ipnotec.vip','_blank')">RESERVE MY SEAT ↗</button>
+        <button class="btn-s" onclick="showMs('ms-identity')">← BACK</button>
+      </div>
+    </div>
+
+    <!-- PITCH? -->
+    <div class="ms" id="ms-pitch">
+      <div class="m-step">// ALMOST DONE</div>
+      <div class="m-h">PITCH<br>DECK?</div>
+      <div class="m-sub">Do you have a pitch deck to link to your profile node?</div>
+      <div class="pcards">
+        <div class="pcard" id="pitch-y" onclick="selPitch(true)">
+          <div class="pcard-t">YES</div>
+          <div class="pcard-s">I have one ready</div>
+        </div>
+        <div class="pcard" id="pitch-n" onclick="selPitch(false)">
+          <div class="pcard-t">NO</div>
+          <div class="pcard-s">Maybe later</div>
+        </div>
+      </div>
+      <button class="btn-p" id="pitch-btn" onclick="proceedPitch()" disabled>NEXT →</button>
+    </div>
+
+    <!-- HTML PHILOSOPHY -->
+    <div class="ms" id="ms-phil">
+      <div class="m-step">// DECK FORMAT · IMPORTANT</div>
+      <div class="m-h">HTML<br>ONLY</div>
+      <div class="m-sub">IPNOTEC accepts one format only for pitch decks.</div>
+      <div class="html-phil">
+        <div class="hp-eye">// WHY HTML · NOT PDF · NOT PPT</div>
+        <div class="hp-body">
+          <strong>No PDF. No PPT. No Canva link.</strong><br><br>
+          A deck is a <strong>story</strong>, not a document.
+          An <em>.html deck</em> is always live, always current,
+          always exactly how you want it — a living URL.<br><br>
+          <strong>Build it once. Link it forever.</strong>
+        </div>
+      </div>
+      <div class="fld">
+        <label class="fld-lbl">YOUR DECK URL (.HTML ONLY)</label>
+        <input class="fld-inp" id="deck-url" type="url" placeholder="https://yourcompany.com/deck.html" />
+      </div>
+      <div class="m-sep"></div>
+      <button class="btn-p" onclick="submitFinal()">JOIN THE NETWORK →</button>
+      <button class="btn-s" onclick="showMs('ms-pitch')">← BACK</button>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="ms" id="ms-success">
+      <div class="succ-c">
+        <div class="succ-ring">✓</div>
+        <div class="succ-h">NODE ADDED</div>
+        <div class="succ-sub" id="succ-sub">You are now live on the NOiseless Network.</div>
+        <div class="succ-node" id="succ-node"></div>
+        <button class="btn-p" onclick="closeSuccess()">EXPLORE THE NETWORK →</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const DB=[
+  {name:'IPNOTEC Corp',          role:'Platform & Network',    city:'Bengaluru', type:'OPC'},
+  {name:'TechNova Solutions',    role:'Software & AI',         city:'Bengaluru', type:'Pvt Ltd'},
+  {name:'GreenPath EV Charging', role:'EV Infrastructure',     city:'Pune',      type:'Startup'},
+  {name:'BrandAxis Agency',      role:'Digital Marketing',     city:'Mumbai',    type:'LLP'},
+  {name:'Arjun Mehta',           role:'Venture Capital',       city:'Delhi',     type:'Investor'},
+  {name:'Vedic Roots Foundation',role:'Culture & Heritage',    city:'Varanasi',  type:'Section 8'},
+  {name:'PropNest Realty',       role:'Real Estate',           city:'Hyderabad', type:'Pvt Ltd'},
+  {name:'NomadByte Consulting',  role:'Strategy & Tech',       city:'Remote',    type:'Sole Prop'},
+  {name:'Priya Reddy',           role:'EdTech Founder',        city:'Bengaluru', type:'Individual'},
+  {name:'Apollo Diagnostics AI', role:'HealthTech',            city:'Chennai',   type:'Pvt Ltd'},
+  {name:'SolarForge Energy',     role:'Solar & Clean Energy',  city:'Rajkot',    type:'OPC'},
+  {name:'Quantum Ventures',      role:'VC & Investment',       city:'Mumbai',    type:'Pvt Ltd'},
+  {name:'CraftBharat Studio',    role:'Traditional Crafts',    city:'Jaipur',    type:'Sole Prop'},
+  {name:'FitForge Sports',       role:'Sports & Fitness',      city:'Bengaluru', type:'LLP'},
+  {name:'DataStream Analytics',  role:'Data & Analytics',      city:'Hyderabad', type:'Pvt Ltd'}
+];
+const GSTN_STATES={'01':'Jammu & Kashmir','02':'Himachal Pradesh','03':'Punjab','04':'Chandigarh','05':'Uttarakhand','06':'Haryana','07':'Delhi','08':'Rajasthan','09':'Uttar Pradesh','10':'Bihar','18':'Assam','19':'West Bengal','20':'Jharkhand','21':'Odisha','22':'Chhattisgarh','23':'Madhya Pradesh','24':'Gujarat','27':'Maharashtra','29':'Karnataka','30':'Goa','32':'Kerala','33':'Tamil Nadu','34':'Puducherry','36':'Telangana','37':'Andhra Pradesh'};
+const ENTITY_CODES={'P':'Individual / Sole Proprietorship','C':'Company (Pvt Ltd / OPC)','H':'Hindu Undivided Family (HUF)','F':'Firm / LLP / Partnership','B':'Body of Individuals','T':'Trust / Section 8 / NGO','A':'Association of Persons','G':'Government / PSU','L':'Local Authority'};
+const FAKE_NAMES=['TECHBRIDGE SOLUTIONS','NEXUS INNOVATIONS','BHARAT SYSTEMS','PIONEER TECHNOLOGIES','APEX ENTERPRISES','HORIZON VENTURES','SUMMIT INDUSTRIES','DELTA PLATFORMS','BRIDGE CAPITAL','ASCENT NETWORK'];
+const BLOCKED=['gmail.com','yahoo.com','outlook.com','hotmail.com','rediffmail.com','icloud.com','protonmail.com','live.com','aol.com','ymail.com'];
+
+let emailOn=false,idChoice=null,pitchChoice=null,UP={},rInt=null;
+
+document.addEventListener('DOMContentLoaded',()=>renderResults(DB));
+
+function toggleMode(){
+  const h=document.documentElement;
+  const d=h.getAttribute('data-mode')==='dark';
+  h.setAttribute('data-mode',d?'light':'dark');
+  document.getElementById('mode-lbl').textContent=d?'LIGHT MODE':'DARK MODE';
+}
+
+function doSearch(){
+  const q=document.getElementById('s-inp').value.trim().toLowerCase();
+  renderResults(q?DB.filter(n=>[n.name,n.role,n.city,n.type].join(' ').toLowerCase().includes(q)):DB);
+}
+
+const DOT_COLORS=['c-g','c-b','c-o'];
+function dotColor(name){const h=[...name].reduce((a,c)=>a+c.charCodeAt(0),0);return DOT_COLORS[h%3];}
+
+function renderResults(nodes){
+  document.getElementById('res-count').textContent=nodes.length;
+  const list=document.getElementById('res-list');
+  if(!nodes.length){list.innerHTML='<div class="no-res">// NO NODES MATCH — TRY ANOTHER SEARCH</div>';return;}
+  list.innerHTML=nodes.map(n=>`<div class="res-card"><div class="res-dot ${dotColor(n.name)}"></div><div class="res-main"><div class="res-name">${n.name}</div><div class="res-meta">${n.role} · ${n.type}</div></div><div class="res-city">${n.city}</div><div class="res-arrow">↗</div></div>`).join('');
+}
+
+function openJoin(){document.getElementById('modal-ov').classList.add('open');}
+function closeJoin(){document.getElementById('modal-ov').classList.remove('open');}
+function ovClick(e){if(e.target===document.getElementById('modal-ov'))closeJoin();}
+function showMs(id){document.querySelectorAll('.ms').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+
+function validatePhone(v){
+  const c=v.replace(/[\s\-\(\)]/g,'');
+  const ok=/^(\+?\d{10,14})$/.test(c);
+  const s=document.getElementById('ph-st');
+  if(!c){s.textContent='';document.getElementById('ph-btn').disabled=true;return;}
+  if(ok){s.className='fst ok';s.textContent='✓ Valid number';document.getElementById('ph-btn').disabled=false;}
+  else{s.className='fst err';s.textContent='Enter a valid number with country code';document.getElementById('ph-btn').disabled=true;}
+}
+function toggleEmailOpt(){
+  emailOn=!emailOn;
+  document.getElementById('em-tog').classList.toggle('on',emailOn);
+  document.getElementById('em-opt').style.display=emailOn?'block':'none';
+}
+function validateEmail(v){
+  const s=document.getElementById('em-st');
+  if(!v){s.textContent='';return;}
+  const p=v.split('@');
+  if(p.length!==2||!p[1].includes('.')){s.className='fst err';s.textContent='Invalid email';return;}
+  if(BLOCKED.includes(p[1].toLowerCase())){s.className='fst err';s.textContent='Personal domains not accepted — use company domain';return;}
+  s.className='fst ok';s.textContent='✓ Company email accepted';
+}
+function submitPhone(){
+  UP.phone=document.getElementById('ph-inp').value.trim();
+  document.getElementById('otp-dest').textContent=UP.phone;
+  showMs('ms-otp');startResend();setTimeout(focusOTP,200);
+}
+function startResend(){
+  let t=30;const btn=document.getElementById('resend-btn');
+  if(rInt)clearInterval(rInt);
+  btn.style.opacity='.4';btn.style.pointerEvents='none';
+  rInt=setInterval(()=>{t--;const el=document.getElementById('r-timer');if(el)el.textContent=t;if(t<=0){clearInterval(rInt);btn.innerHTML='RESEND OTP';btn.style.opacity='1';btn.style.pointerEvents='auto';}},1000);
+}
+function resendOTP(){
+  for(let i=0;i<6;i++){const o=document.getElementById('ob'+i);o.textContent='_';o.className='ob';}
+  document.getElementById('otp-h').value='';
+  document.getElementById('otp-btn').disabled=true;
+  document.getElementById('resend-btn').innerHTML='RESEND IN <span id="r-timer">30</span>s';
+  startResend();setTimeout(focusOTP,100);
+}
+function focusOTP(){document.getElementById('otp-h').focus();}
+function handleOTP(v){
+  const d=v.replace(/\D/g,'').slice(0,6);
+  for(let i=0;i<6;i++){const o=document.getElementById('ob'+i);o.textContent=d[i]||'_';o.className='ob'+(d[i]?' filled':'')+(i===d.length&&d.length<6?' cur':'');}
+  document.getElementById('otp-btn').disabled=d.length<6;
+}
+function verifyOTP(){
+  if(document.getElementById('otp-h').value.replace(/\D/g,'')==='624159'){showMs('ms-identity');}
+  else{for(let i=0;i<6;i++){const o=document.getElementById('ob'+i);o.style.borderColor='rgba(239,68,68,.6)';setTimeout(()=>{o.style.borderColor='';},1200);}}
+}
+function selId(t){idChoice=t;document.getElementById('id-reg').classList.toggle('sel',t==='reg');document.getElementById('id-ind').classList.toggle('sel',t==='ind');document.getElementById('id-btn').disabled=false;}
+function proceedId(){if(!idChoice)return;showMs(idChoice==='reg'?'ms-gstn':'ms-vip');}
+function lookupGSTN(val){
+  const g=val.toUpperCase().trim();document.getElementById('gstn-inp').value=g;
+  const st=document.getElementById('gstn-st'),pre=document.getElementById('gstn-pre'),btn=document.getElementById('gstn-btn');
+  if(g.length<2){st.textContent='';pre.classList.remove('show');btn.disabled=true;return;}
+  if(g.length<15){st.className='fst';st.style.color='var(--muted)';st.textContent=g.length+'/15…';pre.classList.remove('show');btn.disabled=true;return;}
+  const sc=g.slice(0,2),state=GSTN_STATES[sc];
+  if(!state){st.className='fst err';st.textContent='Invalid state code';pre.classList.remove('show');btn.disabled=true;return;}
+  const pan=g.slice(2,12),ec=pan[3],etype=ENTITY_CODES[ec]||'Company (Pvt Ltd)';
+  const tname=FAKE_NAMES[pan.charCodeAt(0)%FAKE_NAMES.length]+' '+pan.slice(-3).toUpperCase();
+  const dd=('0'+Math.ceil(Math.random()*28)).slice(-2),mm=('0'+Math.ceil(Math.random()*12)).slice(-2),yy=2018+Math.floor(Math.random()*6);
+  st.className='fst ok';st.textContent='✓ GSTIN verified · Active';
+  pre.classList.add('show');
+  pre.innerHTML=`<div class="gp-row"><span class="gp-k">TRADE NAME</span><span class="gp-v">${tname}</span></div><div class="gp-row"><span class="gp-k">ENTITY TYPE</span><span class="gp-v">${etype}</span></div><div class="gp-row"><span class="gp-k">STATE</span><span class="gp-v">${state}</span></div><div class="gp-row"><span class="gp-k">PAN</span><span class="gp-v">${pan}</span></div><div class="gp-row"><span class="gp-k">STATUS</span><span class="gp-ok">● ACTIVE</span></div><div class="gp-row"><span class="gp-k">REG DATE</span><span class="gp-v">${dd}/${mm}/${yy}</span></div>`;
+  UP.gstn=g;UP.tradeName=tname;UP.etype=etype;UP.state=state;btn.disabled=false;
+}
+function submitGSTN(){const r=document.getElementById('gstn-rep').value.trim();if(!r){document.getElementById('gstn-rep').focus();return;}UP.repName=r;showMs('ms-pitch');}
+function selPitch(v){pitchChoice=v;document.getElementById('pitch-y').classList.toggle('sel',v===true);document.getElementById('pitch-n').classList.toggle('sel',v===false);document.getElementById('pitch-btn').disabled=false;}
+function proceedPitch(){if(pitchChoice===null)return;if(pitchChoice)showMs('ms-phil');else submitFinal();}
+function submitFinal(){
+  const node={name:UP.tradeName||UP.repName||'New Node',role:UP.etype||'Business',city:UP.state||'India',type:'Verified'};
+  DB.unshift(node);
+  document.getElementById('succ-sub').innerHTML=`<strong style="color:var(--orange);">${node.name}</strong> is now live on the NOiseless Network.`;
+  document.getElementById('succ-node').innerHTML=`<span style="width:8px;height:8px;border-radius:50%;background:var(--orange);display:inline-block;"></span>&nbsp;&nbsp;${node.name}&nbsp;·&nbsp;${node.city}`;
+  showMs('ms-success');
+}
+function closeSuccess(){closeJoin();renderResults(DB);}
+</script>
+</body>
+</html>
