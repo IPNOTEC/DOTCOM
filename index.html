@@ -6,9 +6,11 @@
 <title>IPNOTEC — NOiseless Platform</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+/* ═══════════════════════════════════
+   RESET + TOKENS
+═══════════════════════════════════ */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-
 [data-mode="dark"]{
   --bg:#111315;--bg2:#161819;--bg3:#0D0F10;
   --border:#1E2124;--border2:#252A2D;
@@ -18,6 +20,7 @@ html{scroll-behavior:smooth;}
   --hint-bg:#0D0F10;
   --modal-bg:#111315;--modal-ov:rgba(7,7,9,.9);
   --card-bg:#161819;
+  --trust-bg:rgba(255,105,0,.04);--trust-border:rgba(255,105,0,.12);
 }
 [data-mode="light"]{
   --bg:#F5F4F0;--bg2:#FFFFFF;--bg3:#ECEAE6;
@@ -28,26 +31,28 @@ html{scroll-behavior:smooth;}
   --hint-bg:#F0EDE8;
   --modal-bg:#FFFFFF;--modal-ov:rgba(240,238,234,.93);
   --card-bg:#FFFFFF;
+  --trust-bg:rgba(255,105,0,.03);--trust-border:rgba(255,105,0,.15);
 }
 :root{
   --orange:#FF6900;--orange-lo:rgba(255,105,0,.10);--orange-xs:rgba(255,105,0,.05);
   --green:#22C55E;--red:#EF4444;
-}
-
-/* TRIBE PALETTE */
-:root{
   --t-v:#7C3AED;--t-i:#3730A3;--t-b:#1D4ED8;--t-g:#15803D;
   --t-y:#B45309;--t-o:#C2410C;--t-r:#B91C1C;
-  --t-bl:#1C1C1E;--t-gr:#52525B;--t-w:#6B7280;
+  --t-bl:#374151;--t-gr:#52525B;--t-w:#6B7280;
 }
-
 body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s;}
 
+/* ═══════════════════════════════════
+   ANIMATIONS — SHARED
+═══════════════════════════════════ */
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes sweep{to{left:100%}}
 @keyframes spinIn{from{opacity:0;transform:scale(.93) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
 
-/* ══ TOPBAR ══ */
+/* ═══════════════════════════════════
+   TOPBAR
+═══════════════════════════════════ */
 .topbar{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--tb-bg);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:background .3s,border-color .3s;}
 .tb1{display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:50px;}
 .tb-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:16px;letter-spacing:5px;color:var(--text);user-select:none;transition:color .2s;cursor:pointer;}
@@ -56,8 +61,6 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min
 .tb-right{display:flex;align-items:center;gap:14px;}
 .tb-cta{background:transparent;border:1px solid rgba(255,105,0,.4);color:var(--orange);font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:3px;padding:8px 18px;cursor:pointer;transition:all .2s;}
 .tb-cta:hover{background:var(--orange-xs);border-color:var(--orange);}
-
-/* stats bar */
 .stats-bar{position:fixed;top:50px;left:0;right:0;z-index:299;background:var(--tb-bg);border-bottom:1px solid var(--border);backdrop-filter:blur(20px);transition:background .3s;}
 .sbi{max-width:860px;margin:0 auto;padding:0 28px;height:34px;display:flex;align-items:center;}
 .sb-item{display:flex;align-items:baseline;gap:7px;padding:0 20px;border-right:1px solid var(--border);}
@@ -66,8 +69,6 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min
 .sb-n{font-family:'Bebas Neue',sans-serif;font-size:17px;color:var(--text);line-height:1;}
 .sb-l{font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--muted2);letter-spacing:3px;}
 .sb-note{font-family:'JetBrains Mono',monospace;font-size:6px;color:var(--orange);letter-spacing:2px;margin-left:2px;}
-
-/* sub-brand strip */
 .tb2{display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:26px;background:rgba(255,105,0,.04);border-bottom:1px solid rgba(255,105,0,.08);position:fixed;top:84px;left:0;right:0;z-index:298;}
 .tb2-l{display:flex;align-items:center;gap:10px;}
 .tb2-eye{font-family:'JetBrains Mono',monospace;font-size:7px;color:rgba(255,105,0,.4);letter-spacing:4px;}
@@ -75,15 +76,13 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min
 .tb2-name{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--orange);letter-spacing:5px;font-weight:700;}
 .tb2-desc{font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--muted2);letter-spacing:2px;}
 
-/* ══ PAGE ══ */
+/* ═══════════════════════════════════
+   PAGE
+═══════════════════════════════════ */
 .page{max-width:860px;margin:0 auto;padding:168px 28px 90px;animation:fadeUp .45s ease both;}
-
-/* ══ HERO ══ */
 .hero{padding:44px 0 36px;border-bottom:1px solid var(--border);text-align:center;}
 .hero-brand{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(34px,7.5vw,68px);letter-spacing:8px;color:var(--text);line-height:1;margin-bottom:28px;transition:color .3s;}
 .hero-brand em{font-style:normal;color:var(--orange);}
-
-/* ══ SEARCH ══ */
 .srch-bar{display:flex;align-items:center;background:var(--inp-bg);border:1px solid var(--inp-border);max-width:580px;margin:0 auto;transition:border-color .2s,box-shadow .2s;}
 .srch-bar:focus-within{border-color:rgba(255,105,0,.45);box-shadow:0 0 0 3px rgba(255,105,0,.06);}
 .srch-icon{padding:0 16px;color:var(--muted2);font-size:16px;flex-shrink:0;}
@@ -92,64 +91,19 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min
 .srch-btn{background:var(--orange);border:none;color:#fff;font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:3px;padding:0 22px;height:48px;cursor:pointer;flex-shrink:0;transition:background .15s;position:relative;overflow:hidden;white-space:nowrap;}
 .srch-btn::before{content:'';position:absolute;left:-100%;top:0;bottom:0;width:60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);animation:sweep 2.8s infinite;}
 .srch-btn:hover{background:#E85E00;}
-
-/* ══ TRIBE SLIDER ══ */
 .slider-section{padding:32px 0 28px;border-bottom:1px solid var(--border);}
 .slider-label-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
 .sl-tag{font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--muted2);letter-spacing:3px;}
 .sl-active-pill{display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:700;letter-spacing:3px;padding:4px 12px;border:1px solid;transition:all .25s;}
 .sl-active-dot{width:7px;height:7px;border-radius:1px;flex-shrink:0;transition:background .25s;}
-
-/* track */
 .slider-track-wrap{position:relative;margin-bottom:6px;}
-.slider-track{
-  width:100%;height:10px;
-  background:linear-gradient(to right,
-    #7C3AED 0%, #7C3AED 10%,
-    #3730A3 10%, #3730A3 20%,
-    #1D4ED8 20%, #1D4ED8 30%,
-    #15803D 30%, #15803D 40%,
-    #B45309 40%, #B45309 50%,
-    #C2410C 50%, #C2410C 60%,
-    #B91C1C 60%, #B91C1C 70%,
-    #1C1C1E 70%, #1C1C1E 80%,
-    #52525B 80%, #52525B 90%,
-    #9CA3AF 90%, #9CA3AF 100%
-  );
-  cursor:pointer;position:relative;
-  border-radius:2px;
-}
-/* tick marks */
-.slider-track::before{
-  content:'';position:absolute;inset:0;
-  background:repeating-linear-gradient(to right,
-    transparent 0px,transparent calc(10% - 1px),
-    rgba(0,0,0,.35) calc(10% - 1px),rgba(0,0,0,.35) calc(10%)
-  );
-  border-radius:2px;pointer-events:none;
-}
-/* rectangular thumb */
-.slider-thumb{
-  position:absolute;top:50%;transform:translate(-50%,-50%);
-  width:14px;height:20px;border-radius:2px;
-  background:var(--bg2);
-  border:1.5px solid var(--text);
-  box-shadow:0 1px 6px rgba(0,0,0,.35);
-  cursor:grab;transition:border-color .25s;
-  pointer-events:none;
-}
-.slider-thumb::after{
-  content:'';position:absolute;top:50%;left:50%;
-  transform:translate(-50%,-50%);
-  width:2px;height:10px;
-  background:var(--muted2);border-radius:1px;
-}
-/* tick labels */
-.tick-labels{display:flex;justify-content:space-between;padding:0 0;margin-top:4px;}
+.slider-track{width:100%;height:10px;background:linear-gradient(to right,#7C3AED 0%,#7C3AED 10%,#3730A3 10%,#3730A3 20%,#1D4ED8 20%,#1D4ED8 30%,#15803D 30%,#15803D 40%,#B45309 40%,#B45309 50%,#C2410C 50%,#C2410C 60%,#B91C1C 60%,#B91C1C 70%,#374151 70%,#374151 80%,#52525B 80%,#52525B 90%,#9CA3AF 90%,#9CA3AF 100%);cursor:pointer;position:relative;border-radius:2px;}
+.slider-track::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0px,transparent calc(10% - 1px),rgba(0,0,0,.35) calc(10% - 1px),rgba(0,0,0,.35) calc(10%));border-radius:2px;pointer-events:none;}
+.slider-thumb{position:absolute;top:50%;transform:translate(-50%,-50%);width:14px;height:20px;border-radius:2px;background:var(--bg2);border:1.5px solid var(--text);box-shadow:0 1px 6px rgba(0,0,0,.35);cursor:grab;transition:border-color .25s;pointer-events:none;}
+.slider-thumb::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:2px;height:10px;background:var(--muted2);border-radius:1px;}
+.tick-labels{display:flex;justify-content:space-between;padding:0;margin-top:4px;}
 .tick-lbl{font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--muted2);letter-spacing:1px;width:10%;text-align:center;transition:color .25s;}
 .tick-lbl.active{font-weight:700;}
-
-/* ══ RESULTS ══ */
 .res-sec{padding:28px 0 0;}
 .res-lbl{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted2);letter-spacing:4px;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
 .res-lbl::after{content:'';flex:1;height:1px;background:var(--border);}
@@ -164,31 +118,27 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min
 .res-city{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted2);letter-spacing:1px;white-space:nowrap;flex-shrink:0;}
 .res-arrow{color:var(--muted2);font-size:11px;margin-left:6px;}
 .no-res{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted2);padding:28px 0;letter-spacing:3px;}
-
-/* ══ JOIN STRIP ══ */
 .join-strip{margin-top:32px;background:var(--bg3);border:1px solid var(--border);padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
 .join-t{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--text);letter-spacing:2px;}
 .join-s{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:2px;margin-top:4px;}
 .join-s em{font-style:normal;color:var(--orange);}
 .join-btn{background:var(--orange);border:none;color:#fff;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:3px;padding:13px 28px;cursor:pointer;white-space:nowrap;transition:background .15s;flex-shrink:0;}
 .join-btn:hover{background:#E85E00;}
-
-/* ══ FOOTER ══ */
 .footer{position:fixed;bottom:0;left:0;right:0;z-index:200;background:var(--tb-bg);border-top:1px solid var(--border);padding:5px 28px;display:flex;align-items:center;justify-content:space-between;transition:background .3s;}
 .power-tab{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:2px;color:var(--muted2);display:flex;align-items:center;gap:6px;}
 .power-tab em{font-style:normal;color:rgba(255,105,0,.4);}
-
-/* mode toggle — bottom left */
 .mode-btn{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;}
 .mt-track{width:32px;height:18px;border-radius:9px;border:1px solid var(--border2);background:var(--bg3);position:relative;transition:background .3s;flex-shrink:0;}
 .mt-thumb{position:absolute;top:3px;left:3px;width:10px;height:10px;border-radius:50%;background:var(--orange);transition:transform .25s;}
 [data-mode="light"] .mt-thumb{transform:translateX(14px);}
 .mt-lbl{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:2px;color:var(--muted2);}
 
-/* ══ MODAL ══ */
+/* ═══════════════════════════════════
+   MODAL SHELL
+═══════════════════════════════════ */
 .modal-ov{position:fixed;inset:0;z-index:500;background:var(--modal-ov);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;}
 .modal-ov.open{display:flex;}
-.modal{width:clamp(320px,90vw,468px);background:var(--modal-bg);border:1px solid var(--border2);position:relative;max-height:90vh;overflow-y:auto;animation:spinIn .22s ease both;}
+.modal{width:clamp(320px,90vw,480px);background:var(--modal-bg);border:1px solid var(--border2);position:relative;max-height:92vh;overflow-y:auto;animation:spinIn .22s ease both;}
 .modal::-webkit-scrollbar{width:3px;}
 .modal::-webkit-scrollbar-thumb{background:var(--border2);}
 .m-x{position:absolute;top:14px;right:16px;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--muted);cursor:pointer;z-index:10;}
@@ -215,14 +165,13 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min
 .fst{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:1px;margin-top:5px;min-height:14px;}
 .fst.ok{color:var(--green);}
 .fst.err{color:var(--red);}
-.opt-row{display:flex;align-items:center;gap:9px;font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:2px;margin-bottom:14px;cursor:pointer;user-select:none;}
-.tog{width:30px;height:17px;border-radius:10px;background:var(--border2);position:relative;flex-shrink:0;transition:background .2s;}
-.tog::after{content:'';position:absolute;top:3px;left:3px;width:11px;height:11px;border-radius:50%;background:var(--muted);transition:all .2s;}
-.tog.on{background:rgba(255,105,0,.4);}
-.tog.on::after{transform:translateX(13px);background:var(--orange);}
+.btn-p{width:100%;background:var(--orange);border:none;color:#fff;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:4px;padding:14px;cursor:pointer;transition:background .15s;position:relative;overflow:hidden;}
+.btn-p::before{content:'';position:absolute;left:-100%;top:0;bottom:0;width:60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);animation:sweep 2.8s infinite;}
+.btn-p:hover:not(:disabled){background:#E85E00;}
+.btn-p:disabled{opacity:.32;cursor:not-allowed;}
+.btn-s{width:100%;background:transparent;border:1px solid var(--border2);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;padding:12px;cursor:pointer;transition:all .2s;margin-top:8px;}
+.btn-s:hover{border-color:var(--muted2);color:var(--text);}
 .blocked{background:var(--hint-bg);border:1px solid var(--border);border-left:2px solid var(--muted2);padding:10px 13px;margin-bottom:14px;font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:1px;line-height:1.8;}
-.demo-h{background:var(--hint-bg);border:1px solid var(--border);border-left:2px solid var(--orange);padding:10px 13px;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:1px;margin-bottom:18px;}
-.demo-h strong{color:var(--orange);}
 .otp-to{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:2px;margin-bottom:16px;}
 .otp-to strong{color:var(--orange);}
 .otp-boxes{display:flex;gap:7px;margin-bottom:14px;}
@@ -230,15 +179,10 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min
 .ob.filled{border-color:rgba(255,105,0,.5);}
 .ob.cur{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,105,0,.06);}
 input.otp-h{position:absolute;opacity:0;pointer-events:none;width:0;height:0;}
+.demo-h{background:var(--hint-bg);border:1px solid var(--border);border-left:2px solid var(--orange);padding:10px 13px;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:1px;margin-bottom:18px;}
+.demo-h strong{color:var(--orange);}
 .resend-row{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted2);letter-spacing:2px;margin-bottom:16px;}
 .resend-btn{color:var(--orange);cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
-.id-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
-.id-card{border:1px solid var(--border2);padding:18px 12px;cursor:pointer;transition:all .2s;text-align:center;}
-.id-card:hover{border-color:rgba(255,105,0,.4);background:var(--orange-xs);}
-.id-card.sel{border-color:var(--orange);background:var(--orange-lo);}
-.id-icon{font-size:20px;margin-bottom:7px;}
-.id-title{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:2px;color:var(--text);}
-.id-sub{font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--muted);letter-spacing:1.5px;margin-top:5px;line-height:1.9;}
 .gstn-pre{display:none;background:var(--hint-bg);border:1px solid rgba(34,197,94,.2);padding:14px;margin-top:10px;}
 .gstn-pre.show{display:block;animation:fadeUp .18s ease both;}
 .gp-row{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--border);}
@@ -246,7 +190,11 @@ input.otp-h{position:absolute;opacity:0;pointer-events:none;width:0;height:0;}
 .gp-k{font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--muted2);letter-spacing:3px;}
 .gp-v{font-family:'DM Sans',sans-serif;font-size:12px;color:var(--text);font-weight:500;}
 .gp-ok{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:2px;padding:2px 8px;background:rgba(34,197,94,.08);color:var(--green);border:1px solid rgba(34,197,94,.22);}
-.vip-url{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#DBA882;letter-spacing:3px;border:1px solid rgba(198,134,101,.3);padding:10px 20px;background:rgba(198,134,101,.05);margin-bottom:16px;}
+.vib-preview{display:none;align-items:center;gap:10px;margin-top:10px;padding:10px 14px;border:1px solid;animation:fadeUp .18s ease both;}
+.vib-preview.show{display:flex;}
+.vp-swatch{width:10px;height:10px;border-radius:1px;flex-shrink:0;}
+.vp-name{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:3px;}
+.vp-desc{font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--muted);letter-spacing:1px;}
 .pcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
 .pcard{border:1px solid var(--border2);padding:16px;cursor:pointer;transition:all .2s;text-align:center;}
 .pcard:hover{border-color:rgba(255,105,0,.4);background:var(--orange-xs);}
@@ -264,26 +212,167 @@ input.otp-h{position:absolute;opacity:0;pointer-events:none;width:0;height:0;}
 .succ-sub{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:2px;line-height:2;margin-bottom:20px;}
 .succ-node{display:flex;align-items:center;gap:10px;justify-content:center;padding:10px 14px;border:1px solid var(--border);background:var(--bg3);margin-bottom:16px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;}
 
-/* vib preview in onboarding */
-.vib-preview{display:none;align-items:center;gap:10px;margin-top:10px;padding:10px 14px;border:1px solid;animation:fadeUp .18s ease both;}
-.vib-preview.show{display:flex;}
-.vp-swatch{width:10px;height:10px;border-radius:1px;flex-shrink:0;}
-.vp-name{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:3px;}
-.vp-desc{font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--muted);letter-spacing:1px;}
+/* FORK SCREEN */
+.fork-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;}
+.fork-card{border:1px solid var(--border2);padding:22px 16px;cursor:pointer;transition:all .22s;text-align:center;position:relative;}
+.fork-card:hover{border-color:rgba(255,105,0,.35);background:var(--orange-xs);}
+.fork-card.sel{border:1.5px solid var(--orange);background:var(--orange-lo);}
+.fork-icon{font-size:26px;margin-bottom:12px;line-height:1;display:block;}
+.fork-title{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:3px;color:var(--text);margin-bottom:8px;}
+.fork-items{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:1px;line-height:2;}
+.fork-cta{margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;padding:6px 12px;border:1px solid rgba(255,105,0,.3);color:var(--orange);}
+.fork-badge{position:absolute;top:0;left:0;background:var(--orange);color:#fff;font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:2px;padding:3px 8px;}
+.not-sure{text-align:center;margin-bottom:20px;}
+.not-sure-toggle{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted2);letter-spacing:2px;cursor:pointer;border-bottom:1px dotted var(--border2);display:inline-block;padding-bottom:2px;}
+.not-sure-toggle:hover{color:var(--muted);}
+.not-sure-body{display:none;margin-top:14px;background:var(--hint-bg);border:1px solid var(--border);border-left:2px solid rgba(255,105,0,.4);padding:14px 16px;text-align:left;}
+.not-sure-body.open{display:block;animation:fadeUp .15s ease both;}
+.nsb-row{display:flex;align-items:flex-start;gap:12px;padding:7px 0;border-bottom:1px solid var(--border);}
+.nsb-row:last-child{border-bottom:none;}
+.nsb-icon{font-size:12px;flex-shrink:0;width:18px;text-align:center;margin-top:1px;}
+.nsb-text{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:1px;line-height:1.9;}
+.nsb-text strong{color:var(--text);}
+.trust-bar{display:flex;align-items:center;justify-content:center;border:1px solid var(--trust-border);background:var(--trust-bg);overflow:hidden;}
+.trust-item{display:flex;align-items:center;gap:6px;padding:8px 14px;border-right:1px solid var(--trust-border);flex:1;justify-content:center;}
+.trust-item:last-child{border-right:none;}
+.trust-dot{width:5px;height:5px;border-radius:50%;background:var(--green);flex-shrink:0;animation:pulse 2.4s infinite;}
+.trust-txt{font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--muted2);letter-spacing:2px;white-space:nowrap;}
 
-.btn-p{width:100%;background:var(--orange);border:none;color:#fff;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:4px;padding:14px;cursor:pointer;transition:background .15s;position:relative;overflow:hidden;}
-.btn-p::before{content:'';position:absolute;left:-100%;top:0;bottom:0;width:60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);animation:sweep 2.8s infinite;}
-.btn-p:hover:not(:disabled){background:#E85E00;}
-.btn-p:disabled{opacity:.32;cursor:not-allowed;}
-.btn-s{width:100%;background:transparent;border:1px solid var(--border2);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;padding:12px;cursor:pointer;transition:all .2s;margin-top:8px;}
-.btn-s:hover{border-color:var(--muted2);color:var(--text);}
+/* ═══════════════════════════════════════════════════════════
+   ROSE GOLD — STEP INTO THE FUTURE — SCOPED TO #ms-future
+   Everything below only applies to that one screen.
+   All other modal screens remain the original IPNOTEC theme.
+═══════════════════════════════════════════════════════════ */
+@keyframes rgSweep{0%{transform:translateX(-150%) skewX(-20deg)}100%{transform:translateX(300%) skewX(-20deg)}}
+@keyframes rgScanline{0%{top:0%;opacity:.6}100%{top:100%;opacity:0}}
+@keyframes rgPulse{0%,100%{opacity:.12;transform:scale(1)}50%{opacity:.35;transform:scale(1.055)}}
+@keyframes rgGlowBorder{0%,100%{border-color:rgba(196,154,138,.22)}50%{border-color:rgba(212,168,150,.52)}}
+@keyframes rgFill{from{width:0%}to{width:var(--fill-w,72%)}}
+@keyframes rgParticle{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-50px) scale(.2)}}
+@keyframes rgShimmerBtn{0%,100%{box-shadow:0 0 0 0 rgba(212,168,150,0)}50%{box-shadow:0 0 32px 8px rgba(212,168,150,.22)}}
 
+#ms-future{
+  background:#120A08;
+  padding:0;
+  position:relative;
+  overflow:hidden;
+}
+#ms-future .rg-inner{padding:28px;position:relative;z-index:2;}
+
+/* scanline */
+#ms-future::before{
+  content:'';position:absolute;left:0;right:0;height:2px;
+  background:rgba(196,154,138,.07);
+  animation:rgScanline 5s linear infinite;
+  pointer-events:none;z-index:3;
+}
+/* horizontal rule lines */
+#ms-future::after{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 28px,rgba(196,154,138,.018) 28px,rgba(196,154,138,.018) 29px);
+  pointer-events:none;z-index:1;
+}
+
+/* corner brackets */
+.rg-corner{position:absolute;width:16px;height:16px;border-color:rgba(196,154,138,.55);border-style:solid;z-index:4;}
+.rg-corner.tl{top:10px;left:10px;border-width:1px 0 0 1px;}
+.rg-corner.tr{top:10px;right:10px;border-width:1px 1px 0 0;}
+.rg-corner.bl{bottom:10px;left:10px;border-width:0 0 1px 1px;}
+.rg-corner.br{bottom:10px;right:10px;border-width:0 1px 1px 0;}
+
+/* progress dots recoloured */
+#ms-future .rg-prog{display:flex;align-items:center;gap:6px;margin-bottom:26px;}
+#ms-future .rg-pd{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;}
+#ms-future .rg-pd.done{background:rgba(196,154,138,.15);border:1px solid #C49A8A;color:#C49A8A;}
+#ms-future .rg-pd.cur{background:#C49A8A;border:1px solid #C49A8A;color:#120A08;font-size:12px;}
+#ms-future .rg-pline{flex:1;height:1px;background:rgba(196,154,138,.18);}
+#ms-future .rg-plbl{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:2px;color:rgba(196,154,138,.4);}
+#ms-future .rg-plbl.cur{color:#C49A8A;}
+
+/* step label */
+#ms-future .rg-step{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:5px;color:#9B7262;margin-bottom:12px;}
+
+/* heading — rose gold gradient text */
+#ms-future .rg-heading{
+  font-family:'Orbitron',monospace;font-weight:900;
+  font-size:clamp(32px,6vw,46px);letter-spacing:6px;line-height:1.05;
+  margin-bottom:6px;
+  background:linear-gradient(135deg,#E8CABF 0%,#C49A8A 40%,#D4B8A0 70%,#EDD5C8 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* divider */
+#ms-future .rg-div{height:1px;background:linear-gradient(90deg,transparent,rgba(196,154,138,.35),transparent);margin:20px 0;}
+
+/* seat counter */
+#ms-future .rg-seat-row{display:flex;align-items:baseline;gap:8px;margin-bottom:10px;}
+#ms-future .rg-seat-num{font-family:'Orbitron',monospace;font-size:15px;font-weight:700;color:#E8CABF;letter-spacing:3px;}
+#ms-future .rg-seat-lbl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:3px;color:rgba(196,154,138,.5);}
+
+/* progress track */
+#ms-future .rg-track{height:3px;background:rgba(196,154,138,.12);margin-bottom:6px;position:relative;overflow:hidden;}
+#ms-future .rg-fill{height:100%;width:0%;background:linear-gradient(90deg,#6B3D30,#C49A8A,#E8CABF,#C49A8A);background-size:200% 100%;transition:width 1.4s cubic-bezier(.4,0,.2,1);}
+#ms-future .rg-fill.sweeping{animation:rgSweep 2.2s linear infinite;}
+#ms-future .rg-track-labels{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:1px;color:rgba(196,154,138,.28);margin-bottom:22px;}
+#ms-future .rg-remaining{color:#C49A8A;letter-spacing:2px;}
+
+/* pulse rings (decorative, behind button) */
+#ms-future .rg-rings{position:relative;height:0;overflow:visible;pointer-events:none;}
+#ms-future .rg-ring{position:absolute;border-radius:50%;border:1px solid rgba(196,154,138,.08);top:0;left:50%;transform:translateX(-50%);}
+
+/* THE BIG BUTTON */
+#ms-future .rg-btn{
+  width:100%;border:none;cursor:pointer;
+  background:linear-gradient(135deg,#7A4A3C 0%,#C49A8A 42%,#D4A896 55%,#9B6A58 100%);
+  position:relative;overflow:hidden;
+  animation:rgShimmerBtn 3.5s ease infinite;
+}
+#ms-future .rg-btn-shimmer{
+  position:absolute;top:0;left:-70%;width:50%;height:100%;
+  background:rgba(255,255,255,.18);
+  transform:skewX(-20deg);
+  animation:rgSweep 1.9s ease infinite;
+  pointer-events:none;z-index:1;
+}
+#ms-future .rg-btn-inner{
+  display:flex;flex-direction:column;align-items:center;
+  padding:20px 24px 16px;gap:7px;position:relative;z-index:2;
+}
+#ms-future .rg-btn-label{
+  font-family:'Orbitron',monospace;font-weight:900;
+  font-size:13px;letter-spacing:5px;color:#120A08;
+}
+#ms-future .rg-btn-sub{
+  font-family:'JetBrains Mono',monospace;font-weight:400;
+  font-size:9px;letter-spacing:3px;color:rgba(18,10,8,.6);
+}
+
+/* particle zone */
+#ms-future .rg-pzone{position:relative;height:0;overflow:visible;pointer-events:none;z-index:10;}
+.rg-particle{position:absolute;border-radius:50%;pointer-events:none;animation:rgParticle .9s ease forwards;}
+
+/* footer note */
+#ms-future .rg-note{
+  margin-top:14px;font-family:'JetBrains Mono',monospace;
+  font-size:7px;letter-spacing:1px;color:rgba(196,154,138,.22);
+  text-align:center;line-height:2;
+}
+
+/* close button override for this screen */
+#ms-future ~ .m-x,
+.modal .m-x{z-index:20;}
+
+/* ═══════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════ */
 @media(max-width:640px){
   .tb2-desc{display:none;}
   .join-strip{flex-direction:column;align-items:flex-start;}
-  .id-cards,.pcards{grid-template-columns:1fr;}
+  .pcards,.fork-cards{grid-template-columns:1fr;}
   .otp-boxes{gap:5px;}
   .ob{width:44px;height:52px;font-size:19px;}
+  .trust-item{padding:6px 8px;}
+  .trust-txt{font-size:6px;letter-spacing:1px;}
 }
 </style>
 </head>
@@ -322,23 +411,18 @@ input.otp-h{position:absolute;opacity:0;pointer-events:none;width:0;height:0;}
 <!-- PAGE -->
 <div class="page">
 
-  <!-- HERO -->
   <div class="hero">
     <div class="hero-brand">IPN<em>O</em>TEC</div>
-
-    <!-- SEARCH -->
     <div class="srch-bar">
       <div class="srch-icon">⌕</div>
       <input class="srch-inp" id="s-inp" type="text"
         placeholder="Search founders, startups, cities…"
-        autocomplete="off"
-        oninput="onSearch()"
+        autocomplete="off" oninput="onSearch()"
         onkeydown="if(event.key==='Enter')onSearch()" />
       <button class="srch-btn" onclick="onSearch()">SEARCH</button>
     </div>
   </div>
 
-  <!-- TRIBE SLIDER -->
   <div class="slider-section">
     <div class="slider-label-row">
       <span class="sl-tag">// FILTER BY TRIBE</span>
@@ -347,27 +431,23 @@ input.otp-h{position:absolute;opacity:0;pointer-events:none;width:0;height:0;}
         <span id="sl-name">ALL TRIBES</span>
       </div>
     </div>
-
     <div class="slider-track-wrap">
       <div class="slider-track" id="sl-track" onmousedown="startDrag(event)" ontouchstart="startDrag(event)">
         <div class="slider-thumb" id="sl-thumb" style="left:0%;"></div>
       </div>
     </div>
-
     <div class="tick-labels" id="tick-labels"></div>
   </div>
 
-  <!-- RESULTS -->
   <div class="res-sec">
     <div class="res-lbl">// <em id="res-count">15</em> VERIFIED NODES &nbsp;·&nbsp; <span id="res-tribe-lbl" style="color:var(--orange);">ALL TRIBES</span></div>
     <div class="res-list" id="res-list"></div>
   </div>
 
-  <!-- JOIN -->
   <div class="join-strip">
     <div>
       <div class="join-t">JOIN THE NETWORK</div>
-      <div class="join-s">Free forever · Phone OTP · <em>No fake profiles</em></div>
+      <div class="join-s">Free forever · Verified only · <em>No fake profiles</em></div>
     </div>
     <button class="join-btn" onclick="openJoin()">PING TO JOIN →</button>
   </div>
@@ -385,123 +465,270 @@ input.otp-h{position:absolute;opacity:0;pointer-events:none;width:0;height:0;}
   </div>
 </div>
 
-<!-- ══ JOIN MODAL ══ -->
+<!-- ═══════════════════════════════════════════════════════
+     MODAL
+═══════════════════════════════════════════════════════ -->
 <div class="modal-ov" id="modal-ov" onclick="ovClick(event)">
   <div class="modal">
     <div class="m-x" onclick="closeJoin()">✕ CLOSE</div>
 
-    <!-- PHONE -->
-    <div class="ms active" id="ms-phone">
-      <div class="m-step">// STEP 1 OF 3 · VERIFY PHONE</div>
+    <!-- STEP 0 · FORK -->
+    <div class="ms active" id="ms-fork">
+      <div class="m-step">// CHOOSE YOUR PATH</div>
+      <div class="m-h">JOIN THE<br>NETWORK</div>
+      <div class="m-sub">Two doors in. Choose the one that fits you.</div>
+      <div class="trust-bar" style="margin-bottom:20px;">
+        <div class="trust-item"><div class="trust-dot"></div><span class="trust-txt">VERIFIED ONLY</span></div>
+        <div class="trust-item"><div class="trust-dot"></div><span class="trust-txt">0 FAKE PROFILES</span></div>
+        <div class="trust-item"><div class="trust-dot"></div><span class="trust-txt">FREE FOREVER</span></div>
+      </div>
+      <div class="fork-cards">
+        <div class="fork-card" id="fork-phone" onclick="selectFork('phone')">
+          <div class="fork-badge">INDIVIDUAL</div>
+          <span class="fork-icon">📱</span>
+          <div class="fork-title">PHONE</div>
+          <div class="fork-items">Founder<br>Freelancer<br>Creator<br>Student</div>
+          <div class="fork-cta">STEP INTO FUTURE →</div>
+        </div>
+        <div class="fork-card" id="fork-email" onclick="selectFork('email')">
+          <span class="fork-icon">🏢</span>
+          <div class="fork-title">CORP EMAIL</div>
+          <div class="fork-items">Pvt Ltd · LLP<br>OPC · Startup<br>Section 8<br>Sole Prop</div>
+          <div class="fork-cta" style="border-color:var(--border2);color:var(--muted);">JOIN NETWORK →</div>
+        </div>
+      </div>
+      <div class="not-sure">
+        <span class="not-sure-toggle" onclick="toggleNotSure()">Not sure which to pick?</span>
+        <div class="not-sure-body" id="not-sure-body">
+          <div class="nsb-row">
+            <div class="nsb-icon">📱</div>
+            <div class="nsb-text"><strong>Use Phone</strong> if you're a founder, freelancer, or individual — no registered company yet. You'll get access to the future platform at ipnotec.vip.</div>
+          </div>
+          <div class="nsb-row">
+            <div class="nsb-icon">🏢</div>
+            <div class="nsb-text"><strong>Use Corp Email</strong> if you have a registered entity (Pvt Ltd, LLP, OPC, Sole Prop, etc.) with a GSTIN. You'll be listed live on IPNOTEC.COM.</div>
+          </div>
+          <div class="nsb-row">
+            <div class="nsb-icon">→</div>
+            <div class="nsb-text">You can do both — one profile for your company, one future ticket for yourself.</div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-p" id="fork-btn" onclick="proceedFork()" disabled>CONTINUE →</button>
+      <div style="margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--muted2);letter-spacing:1px;text-align:center;line-height:1.9;">IPNOTEC Corp · CIN U63122KA2026OPC214615 · Bengaluru</div>
+    </div>
+
+    <!-- IND 1 · PHONE ENTRY -->
+    <div class="ms" id="ms-phone-ind">
+      <div class="m-step">// INDIVIDUAL · STEP 1 OF 2 · VERIFY PHONE</div>
       <div class="m-h">YOUR<br>PHONE</div>
-      <div class="m-sub">Enter your mobile. We send a one-time OTP to verify.</div>
+      <div class="m-sub">Enter your mobile number. We'll send a one-time OTP.</div>
       <div class="mprog">
         <div class="mp-d cur">1</div><span class="mp-lbl cur">PHONE</span>
         <div class="mp-line"></div>
         <div class="mp-d todo">2</div><span class="mp-lbl">OTP</span>
         <div class="mp-line"></div>
-        <div class="mp-d todo">3</div><span class="mp-lbl">PROFILE</span>
+        <div class="mp-d todo">✦</div><span class="mp-lbl">FUTURE</span>
       </div>
       <div class="fld">
         <label class="fld-lbl">MOBILE NUMBER (WITH COUNTRY CODE)</label>
-        <input class="fld-inp" id="ph-inp" type="tel" placeholder="+91 98765 43210"
-          autocomplete="tel" oninput="validatePhone(this.value)"
-          onkeydown="if(event.key==='Enter')submitPhone()" />
-        <div class="fst" id="ph-st"></div>
-      </div>
-      <div class="opt-row" onclick="toggleEmailOpt()">
-        <div class="tog" id="em-tog"></div>
-        <span>Also add a company email (optional)</span>
-      </div>
-      <div id="em-opt" style="display:none;">
-        <div class="blocked"><strong>NOT ACCEPTED :</strong><br>
-          gmail · yahoo · outlook · hotmail · rediffmail · icloud
-        </div>
-        <div class="fld">
-          <label class="fld-lbl">COMPANY EMAIL (OPTIONAL)</label>
-          <input class="fld-inp" id="em-inp" type="email" placeholder="you@yourcompany.com"
-            autocomplete="email" oninput="validateEmail(this.value)" />
-          <div class="fst" id="em-st"></div>
-        </div>
+        <input class="fld-inp" id="ind-ph-inp" type="tel" placeholder="+91 98765 43210"
+          autocomplete="tel" oninput="validatePhoneInd(this.value)"
+          onkeydown="if(event.key==='Enter')submitPhoneInd()" />
+        <div class="fst" id="ind-ph-st"></div>
       </div>
       <div class="m-sep"></div>
-      <button class="btn-p" id="ph-btn" onclick="submitPhone()" disabled>SEND OTP →</button>
+      <!-- [BACKEND] POST /api/otp/send { phone, channel:'sms' } -->
+      <button class="btn-p" id="ind-ph-btn" onclick="submitPhoneInd()" disabled>SEND OTP →</button>
+      <button class="btn-s" onclick="showMs('ms-fork')">← CHANGE PATH</button>
     </div>
 
-    <!-- OTP -->
-    <div class="ms" id="ms-otp">
-      <div class="m-step">// STEP 2 OF 3 · VERIFY OTP</div>
+    <!-- IND 2 · OTP VERIFY -->
+    <div class="ms" id="ms-otp-ind">
+      <div class="m-step">// INDIVIDUAL · STEP 2 OF 2 · VERIFY OTP</div>
       <div class="m-h">CHECK<br>YOUR<br>PHONE</div>
       <div class="mprog">
         <div class="mp-d done">✓</div><span class="mp-lbl">PHONE</span>
         <div class="mp-line"></div>
         <div class="mp-d cur">2</div><span class="mp-lbl cur">OTP</span>
         <div class="mp-line"></div>
-        <div class="mp-d todo">3</div><span class="mp-lbl">PROFILE</span>
+        <div class="mp-d todo">✦</div><span class="mp-lbl">FUTURE</span>
       </div>
-      <div class="otp-to">OTP SENT TO <strong id="otp-dest">—</strong></div>
+      <div class="otp-to">OTP SENT TO <strong id="ind-otp-dest">—</strong></div>
       <div class="demo-h">Demo mode · Use OTP: <strong>624159</strong></div>
-      <div class="otp-boxes" onclick="focusOTP()">
-        <div class="ob" id="ob0">_</div><div class="ob" id="ob1">_</div>
-        <div class="ob" id="ob2">_</div><div class="ob" id="ob3">_</div>
-        <div class="ob" id="ob4">_</div><div class="ob" id="ob5">_</div>
+      <div class="otp-boxes" onclick="focusOTPInd()">
+        <div class="ob" id="iob0">_</div><div class="ob" id="iob1">_</div>
+        <div class="ob" id="iob2">_</div><div class="ob" id="iob3">_</div>
+        <div class="ob" id="iob4">_</div><div class="ob" id="iob5">_</div>
       </div>
-      <input type="tel" id="otp-h" class="otp-h" maxlength="6" oninput="handleOTP(this.value)" />
+      <input type="tel" id="ind-otp-h" class="otp-h" maxlength="6" oninput="handleOTPInd(this.value)" />
       <div class="resend-row">
         Didn't receive it? &nbsp;
-        <span class="resend-btn" id="resend-btn" onclick="resendOTP()">RESEND IN <span id="r-timer">30</span>s</span>
+        <span class="resend-btn" id="ind-resend-btn" onclick="resendOTPInd()">RESEND IN <span id="ind-r-timer">30</span>s</span>
       </div>
-      <button class="btn-p" id="otp-btn" onclick="verifyOTP()" disabled>VERIFY OTP</button>
-      <button class="btn-s" onclick="showMs('ms-phone')">← CHANGE NUMBER</button>
+      <!-- [BACKEND] POST /api/otp/verify { phone, otp } → { valid } -->
+      <button class="btn-p" id="ind-otp-btn" onclick="verifyOTPInd()" disabled>VERIFY OTP</button>
+      <button class="btn-s" onclick="showMs('ms-phone-ind')">← CHANGE NUMBER</button>
     </div>
 
-    <!-- IDENTITY -->
-    <div class="ms" id="ms-identity">
-      <div class="m-step">// STEP 3 OF 3 · YOUR PROFILE</div>
-      <div class="m-h">WHO ARE<br>YOU?</div>
-      <div class="m-sub">Join as a registered business or as an individual founder?</div>
+    <!-- ═══════════════════════════════════════════════════════
+         IND 3 · STEP INTO THE FUTURE — ROSE GOLD SCREEN ONLY
+    ═══════════════════════════════════════════════════════ -->
+    <div class="ms" id="ms-future">
+      <div class="rg-corner tl"></div>
+      <div class="rg-corner tr"></div>
+      <div class="rg-corner bl"></div>
+      <div class="rg-corner br"></div>
+
+      <div class="rg-inner">
+        <div class="rg-step">// VERIFIED · YOUR FUTURE AWAITS</div>
+
+        <div class="rg-prog">
+          <div class="rg-pd done">✓</div>
+          <span class="rg-plbl">PHONE</span>
+          <div class="rg-pline"></div>
+          <div class="rg-pd done">✓</div>
+          <span class="rg-plbl">OTP</span>
+          <div class="rg-pline"></div>
+          <div class="rg-pd cur">✦</div>
+          <span class="rg-plbl cur">FUTURE</span>
+        </div>
+
+        <div class="rg-heading">STEP INTO<br>THE FUTURE</div>
+
+        <div class="rg-div"></div>
+
+        <div class="rg-seat-row">
+          <span class="rg-seat-num" id="rg-seat-num">730</span>
+          <span class="rg-seat-lbl">/ 1001 FOUNDING SEATS BOOKED</span>
+        </div>
+
+        <div class="rg-track">
+          <div class="rg-fill" id="rg-fill"></div>
+        </div>
+        <div class="rg-track-labels">
+          <span>0</span>
+          <span class="rg-remaining" id="rg-remaining">271 REMAINING</span>
+          <span>1001</span>
+        </div>
+
+        <!-- decorative rings behind button -->
+        <div class="rg-rings">
+          <div class="rg-ring" style="width:420px;height:420px;margin-top:-210px;animation:rgPulse 4s ease infinite;"></div>
+          <div class="rg-ring" style="width:280px;height:280px;margin-top:-140px;animation:rgPulse 4s ease infinite .9s;"></div>
+          <div class="rg-ring" style="width:150px;height:150px;margin-top:-75px;animation:rgPulse 4s ease infinite 1.8s;"></div>
+        </div>
+
+        <!-- particle zone sits above button -->
+        <div class="rg-pzone" id="rg-pzone"></div>
+
+        <!-- THE BUTTON -->
+        <button class="rg-btn" id="rg-btn" onclick="buyTicket()">
+          <div class="rg-btn-shimmer"></div>
+          <div class="rg-btn-inner">
+            <div class="rg-btn-label">STEP INTO THE FUTURE ↗</div>
+            <div class="rg-btn-sub" id="rg-btn-sub">730 / 1001 BOOKED · ₹1001</div>
+          </div>
+        </button>
+
+        <div class="rg-note">
+          www.ipnotec.vip · Secure checkout<br>
+          IPNOTEC Corp · U63122KA2026OPC214615 · Bengaluru
+        </div>
+      </div>
+    </div>
+
+    <!-- BIZ 1 · CORPORATE EMAIL -->
+    <div class="ms" id="ms-email-biz">
+      <div class="m-step">// BUSINESS · STEP 1 OF 4 · CORPORATE EMAIL</div>
+      <div class="m-h">COMPANY<br>EMAIL</div>
+      <div class="m-sub">Only verified corporate domains accepted. No free inboxes.</div>
       <div class="mprog">
-        <div class="mp-d done">✓</div><span class="mp-lbl">PHONE</span>
+        <div class="mp-d cur">1</div><span class="mp-lbl cur">EMAIL</span>
         <div class="mp-line"></div>
-        <div class="mp-d done">✓</div><span class="mp-lbl">OTP</span>
+        <div class="mp-d todo">2</div><span class="mp-lbl">VERIFY</span>
         <div class="mp-line"></div>
-        <div class="mp-d cur">3</div><span class="mp-lbl cur">PROFILE</span>
+        <div class="mp-d todo">3</div><span class="mp-lbl">GSTIN</span>
+        <div class="mp-line"></div>
+        <div class="mp-d todo">4</div><span class="mp-lbl">PROFILE</span>
       </div>
-      <div class="id-cards">
-        <div class="id-card" id="id-reg" onclick="selId('reg')">
-          <div class="id-icon">🏢</div>
-          <div class="id-title">REGISTERED</div>
-          <div class="id-sub">Pvt Ltd · LLP · OPC<br>Section 8 · Trust<br>Sole Prop · HUF</div>
-        </div>
-        <div class="id-card" id="id-ind" onclick="selId('ind')">
-          <div class="id-icon">👤</div>
-          <div class="id-title">INDIVIDUAL</div>
-          <div class="id-sub">Founder · Freelancer<br>Consultant · Creator<br>Student Founder</div>
-        </div>
+      <div class="blocked">
+        <strong>NOT ACCEPTED :</strong><br>
+        gmail · yahoo · outlook · hotmail · rediffmail · icloud · protonmail
       </div>
-      <button class="btn-p" id="id-btn" onclick="proceedId()" disabled>CONTINUE →</button>
-      <button class="btn-s" onclick="showMs('ms-otp')">← BACK</button>
+      <div class="fld">
+        <label class="fld-lbl">COMPANY EMAIL ADDRESS</label>
+        <input class="fld-inp" id="biz-em-inp" type="email" placeholder="you@yourcompany.com"
+          autocomplete="email" oninput="validateEmailBiz(this.value)"
+          onkeydown="if(event.key==='Enter')submitEmailBiz()" />
+        <div class="fst" id="biz-em-st"></div>
+      </div>
+      <div class="m-sep"></div>
+      <!-- [BACKEND] POST /api/otp/send { email, channel:'email' } -->
+      <button class="btn-p" id="biz-em-btn" onclick="submitEmailBiz()" disabled>SEND VERIFICATION EMAIL →</button>
+      <button class="btn-s" onclick="showMs('ms-fork')">← CHANGE PATH</button>
     </div>
 
-    <!-- GSTN -->
+    <!-- BIZ 2 · EMAIL OTP -->
+    <div class="ms" id="ms-email-otp">
+      <div class="m-step">// BUSINESS · STEP 2 OF 4 · VERIFY EMAIL</div>
+      <div class="m-h">CHECK<br>YOUR<br>INBOX</div>
+      <div class="mprog">
+        <div class="mp-d done">✓</div><span class="mp-lbl">EMAIL</span>
+        <div class="mp-line"></div>
+        <div class="mp-d cur">2</div><span class="mp-lbl cur">VERIFY</span>
+        <div class="mp-line"></div>
+        <div class="mp-d todo">3</div><span class="mp-lbl">GSTIN</span>
+        <div class="mp-line"></div>
+        <div class="mp-d todo">4</div><span class="mp-lbl">PROFILE</span>
+      </div>
+      <div class="otp-to">CODE SENT TO <strong id="biz-otp-dest">—</strong></div>
+      <div class="demo-h">Demo mode · Use code: <strong>624159</strong></div>
+      <div class="otp-boxes" onclick="focusOTPBiz()">
+        <div class="ob" id="bob0">_</div><div class="ob" id="bob1">_</div>
+        <div class="ob" id="bob2">_</div><div class="ob" id="bob3">_</div>
+        <div class="ob" id="bob4">_</div><div class="ob" id="bob5">_</div>
+      </div>
+      <input type="tel" id="biz-otp-h" class="otp-h" maxlength="6" oninput="handleOTPBiz(this.value)" />
+      <div class="resend-row">
+        Didn't receive it? &nbsp;
+        <span class="resend-btn" id="biz-resend-btn" onclick="resendOTPBiz()">RESEND IN <span id="biz-r-timer">30</span>s</span>
+      </div>
+      <!-- [BACKEND] POST /api/otp/verify { email, otp } → { valid } -->
+      <button class="btn-p" id="biz-otp-btn" onclick="verifyOTPBiz()" disabled>VERIFY CODE</button>
+      <button class="btn-s" onclick="showMs('ms-email-biz')">← CHANGE EMAIL</button>
+    </div>
+
+    <!-- BIZ 3 · GSTIN (MANDATORY) -->
     <div class="ms" id="ms-gstn">
-      <div class="m-step">// GSTIN LOOKUP · REGISTERED ENTITY</div>
+      <div class="m-step">// BUSINESS · STEP 3 OF 4 · GSTIN VERIFICATION</div>
       <div class="m-h">GSTIN<br>LOOKUP</div>
-      <div class="m-sub">Enter your 15-digit GSTIN — we auto-fetch your entity details.</div>
+      <div class="m-sub">Enter your 15-digit GSTIN. We auto-fetch entity details.</div>
+      <div class="mprog">
+        <div class="mp-d done">✓</div><span class="mp-lbl">EMAIL</span>
+        <div class="mp-line"></div>
+        <div class="mp-d done">✓</div><span class="mp-lbl">VERIFY</span>
+        <div class="mp-line"></div>
+        <div class="mp-d cur">3</div><span class="mp-lbl cur">GSTIN</span>
+        <div class="mp-line"></div>
+        <div class="mp-d todo">4</div><span class="mp-lbl">PROFILE</span>
+      </div>
+      <div style="background:rgba(255,105,0,.05);border:1px solid rgba(255,105,0,.18);border-left:2px solid var(--orange);padding:10px 13px;margin-bottom:16px;font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:1px;line-height:1.9;">
+        <strong style="color:var(--orange);">GSTIN MANDATORY</strong><br>
+        IPNOTEC only lists verified registered entities. No GSTIN = no listing.
+      </div>
       <div class="fld">
-        <label class="fld-lbl">GSTIN (15-DIGIT)</label>
+        <label class="fld-lbl">GSTIN (15-DIGIT · MANDATORY)</label>
         <input class="fld-inp" id="gstn-inp" type="text" placeholder="29AABCI1234A1Z5"
-          maxlength="15"
-          style="text-transform:uppercase;font-family:'JetBrains Mono',monospace;letter-spacing:2px;"
+          maxlength="15" style="text-transform:uppercase;font-family:'JetBrains Mono',monospace;letter-spacing:2px;"
           oninput="lookupGSTN(this.value)" autocomplete="off" spellcheck="false" />
         <div class="fst" id="gstn-st"></div>
       </div>
       <div class="gstn-pre" id="gstn-pre"></div>
-
-      <!-- tribe auto-assign preview -->
-      <div class="fld" style="margin-top:14px;">
-        <label class="fld-lbl">DESCRIBE YOUR BUSINESS (OPTIONAL · TRIBE AUTO-ASSIGNS)</label>
-        <input class="fld-inp" id="biz-desc" type="text" placeholder="e.g. EV charging startup, software platform, real estate…"
+      <div class="fld" style="margin-top:16px;">
+        <label class="fld-lbl">DESCRIBE YOUR BUSINESS (TRIBE AUTO-DETECTS)</label>
+        <input class="fld-inp" id="biz-desc" type="text"
+          placeholder="e.g. EV charging startup, software platform, real estate…"
           oninput="previewTribe(this.value)" />
         <div class="vib-preview" id="vib-preview">
           <div class="vp-swatch" id="vp-swatch"></div>
@@ -511,38 +738,30 @@ input.otp-h{position:absolute;opacity:0;pointer-events:none;width:0;height:0;}
           </div>
         </div>
       </div>
-
       <div class="fld">
         <label class="fld-lbl">YOUR NAME (AUTHORISED REPRESENTATIVE)</label>
         <input class="fld-inp" id="gstn-rep" type="text" placeholder="Full name" />
       </div>
       <div class="m-sep"></div>
-      <button class="btn-p" id="gstn-btn" onclick="submitGSTN()" disabled>CONFIRM &amp; JOIN →</button>
-      <button class="btn-s" onclick="showMs('ms-identity')">← BACK</button>
+      <!-- [BACKEND] GET https://apisetu.gov.in/gstn/v3/taxpayerDetails?gstin={g} -->
+      <button class="btn-p" id="gstn-btn" onclick="submitGSTN()" disabled>CONFIRM ENTITY →</button>
+      <button class="btn-s" onclick="showMs('ms-email-otp')">← BACK</button>
     </div>
 
-    <!-- VIP -->
-    <div class="ms" id="ms-vip">
-      <div style="text-align:center;padding:8px 0;">
-        <div style="font-size:32px;margin-bottom:12px;">🎫</div>
-        <div class="m-h">BOOK YOUR<br>FUTURE<br>TICKET</div>
-        <div class="m-sub" style="text-align:center;max-width:none;">
-          As an individual you are invited to<br>
-          <strong style="color:var(--orange);">IPNOTEC VIP</strong> — Future Platform<br>
-          for IP Networking &amp; Future Commerce.<br><br>
-          1,001 founding seats · ₹1,001 · Limited access
-        </div>
-        <div class="vip-url">www.ipnotec.vip</div>
-        <button class="btn-p" onclick="window.open('https://www.ipnotec.vip','_blank')">RESERVE MY SEAT ↗</button>
-        <button class="btn-s" onclick="showMs('ms-identity')">← BACK</button>
-      </div>
-    </div>
-
-    <!-- PITCH -->
+    <!-- BIZ 4 · PITCH DECK -->
     <div class="ms" id="ms-pitch">
-      <div class="m-step">// ALMOST DONE</div>
+      <div class="m-step">// BUSINESS · STEP 4 OF 4 · PITCH DECK</div>
       <div class="m-h">PITCH<br>DECK?</div>
       <div class="m-sub">Do you have a pitch deck to link to your profile?</div>
+      <div class="mprog">
+        <div class="mp-d done">✓</div><span class="mp-lbl">EMAIL</span>
+        <div class="mp-line"></div>
+        <div class="mp-d done">✓</div><span class="mp-lbl">VERIFY</span>
+        <div class="mp-line"></div>
+        <div class="mp-d done">✓</div><span class="mp-lbl">GSTIN</span>
+        <div class="mp-line"></div>
+        <div class="mp-d cur">4</div><span class="mp-lbl cur">PROFILE</span>
+      </div>
       <div class="pcards">
         <div class="pcard" id="pitch-y" onclick="selPitch(true)">
           <div class="pcard-t">YES</div>
@@ -554,11 +773,12 @@ input.otp-h{position:absolute;opacity:0;pointer-events:none;width:0;height:0;}
         </div>
       </div>
       <button class="btn-p" id="pitch-btn" onclick="proceedPitch()" disabled>NEXT →</button>
+      <button class="btn-s" onclick="showMs('ms-gstn')">← BACK</button>
     </div>
 
-    <!-- HTML PHIL -->
+    <!-- BIZ 4b · HTML DECK FORMAT -->
     <div class="ms" id="ms-phil">
-      <div class="m-step">// DECK FORMAT · IMPORTANT</div>
+      <div class="m-step">// DECK FORMAT · READ THIS</div>
       <div class="m-h">HTML<br>ONLY</div>
       <div class="m-sub">IPNOTEC accepts one format only for pitch decks.</div>
       <div class="html-phil">
@@ -576,11 +796,14 @@ input.otp-h{position:absolute;opacity:0;pointer-events:none;width:0;height:0;}
         <input class="fld-inp" id="deck-url" type="url" placeholder="https://yourcompany.com/deck.html" />
       </div>
       <div class="m-sep"></div>
-      <button class="btn-p" onclick="submitFinal()">JOIN THE NETWORK →</button>
+      <!-- [BACKEND] POST /api/business/register { email, gstin, tradeName, tribe, repName, deckUrl }
+           Response: { nodeId, slug, verifiedAt }
+           Then: send welcome email, increment node count, admin review queue -->
+      <button class="btn-p" onclick="submitFinalBiz()">JOIN THE NETWORK →</button>
       <button class="btn-s" onclick="showMs('ms-pitch')">← BACK</button>
     </div>
 
-    <!-- SUCCESS -->
+    <!-- SUCCESS (business) -->
     <div class="ms" id="ms-success">
       <div class="succ-c">
         <div class="succ-ring">✓</div>
@@ -595,342 +818,394 @@ input.otp-h{position:absolute;opacity:0;pointer-events:none;width:0;height:0;}
 </div>
 
 <script>
-/* ═══════════════ TRIBES ═══════════════ */
-const TRIBES = [
-  { id:'V',  code:'VIOLET', label:'Visionaries & VC',       color:'#7C3AED', keywords:['vc','venture','investor','capital','fund','angel','visionary','serial','exits'] },
-  { id:'I',  code:'INDIGO', label:'IT & Industrialists',    color:'#3730A3', keywords:['software','tech','it','ai','ml','saas','cloud','engineer','dev','platform','iot','data','industrial','manufacturing','automation'] },
-  { id:'B',  code:'BLUE',   label:'Branding & Marketing',   color:'#1D4ED8', keywords:['brand','marketing','creative','design','social','media','digital','agency','ads','seo','pr','content'] },
-  { id:'G',  code:'GREEN',  label:'Green Footprint & EV',   color:'#15803D', keywords:['ev','electric','solar','green','clean','energy','sustainability','eco','environment','carbon','renewable'] },
-  { id:'Y',  code:'YELLOW', label:'Young Entrepreneurs',    color:'#B45309', keywords:['student','college','youth','young','edtech','teen','campus','school','robotics'] },
-  { id:'O',  code:'ORANGE', label:'Oracle of Bharat',       color:'#C2410C', keywords:['culture','philosophy','vedic','bharat','heritage','craft','yoga','spiritual','sanskrit','tradition'] },
-  { id:'R',  code:'RED',    label:'Real Estate & Rec',      color:'#B91C1C', keywords:['real estate','property','builder','resort','hospitality','fitness','sports','leisure','construction','hotel'] },
-  { id:'BL', code:'BLACK',  label:'Prefer Not to Say',      color:'#374151', keywords:[] },
-  { id:'GR', code:'NOMAD',  label:'Nomads (Multi-talent)',  color:'#52525B', keywords:['freelance','nomad','consultant','gig','remote','independent','generalist','multidisciplinary'] },
-  { id:'W',  code:'WHITE',  label:'Policy & Health',        color:'#6B7280', keywords:['doctor','health','policy','ngo','government','pharma','medic','hospital','public','welfare','telemedicine'] }
+/* ══════════════════════════════════
+   TRIBES
+══════════════════════════════════ */
+const TRIBES=[
+  {id:'V',code:'VIOLET',label:'Visionaries & VC',color:'#7C3AED',keywords:['vc','venture','investor','capital','fund','angel','visionary','serial','exits']},
+  {id:'I',code:'INDIGO',label:'IT & Industrialists',color:'#3730A3',keywords:['software','tech','it','ai','ml','saas','cloud','engineer','dev','platform','iot','data','industrial','manufacturing','automation']},
+  {id:'B',code:'BLUE',label:'Branding & Marketing',color:'#1D4ED8',keywords:['brand','marketing','creative','design','social','media','digital','agency','ads','seo','pr','content']},
+  {id:'G',code:'GREEN',label:'Green Footprint & EV',color:'#15803D',keywords:['ev','electric','solar','green','clean','energy','sustainability','eco','environment','carbon','renewable']},
+  {id:'Y',code:'YELLOW',label:'Young Entrepreneurs',color:'#B45309',keywords:['student','college','youth','young','edtech','teen','campus','school','robotics']},
+  {id:'O',code:'ORANGE',label:'Oracle of Bharat',color:'#C2410C',keywords:['culture','philosophy','vedic','bharat','heritage','craft','yoga','spiritual','sanskrit','tradition']},
+  {id:'R',code:'RED',label:'Real Estate & Rec',color:'#B91C1C',keywords:['real estate','property','builder','resort','hospitality','fitness','sports','leisure','construction','hotel']},
+  {id:'BL',code:'BLACK',label:'Prefer Not to Say',color:'#374151',keywords:[]},
+  {id:'GR',code:'NOMAD',label:'Nomads (Multi-talent)',color:'#52525B',keywords:['freelance','nomad','consultant','gig','remote','independent','generalist','multidisciplinary']},
+  {id:'W',code:'WHITE',label:'Policy & Health',color:'#6B7280',keywords:['doctor','health','policy','ngo','government','pharma','medic','hospital','public','welfare','telemedicine']}
 ];
 
-/* ═══════════════ DB ═══════════════ */
-const DB = [
-  { name:'IPNOTEC Corp',          role:'Platform & Network',    city:'Bengaluru', type:'OPC',       tribe:'I'  },
-  { name:'TechNova Solutions',    role:'Software & AI',         city:'Bengaluru', type:'Pvt Ltd',   tribe:'I'  },
-  { name:'Quantum Ventures',      role:'VC & Investment',       city:'Mumbai',    type:'Pvt Ltd',   tribe:'V'  },
-  { name:'BrandAxis Agency',      role:'Digital Marketing',     city:'Mumbai',    type:'LLP',       tribe:'B'  },
-  { name:'GreenPath EV Charging', role:'EV Infrastructure',     city:'Pune',      type:'Startup',   tribe:'G'  },
-  { name:'SolarForge Energy',     role:'Solar & Clean Energy',  city:'Rajkot',    type:'OPC',       tribe:'G'  },
-  { name:'Priya Reddy',           role:'EdTech Founder',        city:'Bengaluru', type:'Individual',tribe:'Y'  },
-  { name:'Vedic Roots Foundation',role:'Culture & Heritage',    city:'Varanasi',  type:'Section 8', tribe:'O'  },
-  { name:'CraftBharat Studio',    role:'Traditional Crafts',    city:'Jaipur',    type:'Sole Prop', tribe:'O'  },
-  { name:'PropNest Realty',       role:'Real Estate',           city:'Hyderabad', type:'Pvt Ltd',   tribe:'R'  },
-  { name:'FitForge Sports',       role:'Sports & Fitness',      city:'Bengaluru', type:'LLP',       tribe:'R'  },
-  { name:'Arjun Mehta (Private)', role:'Stealth Investment',    city:'Delhi',     type:'Investor',  tribe:'BL' },
-  { name:'NomadByte Consulting',  role:'Strategy & Tech',       city:'Remote',    type:'Sole Prop', tribe:'GR' },
-  { name:'Apollo Diagnostics AI', role:'HealthTech',            city:'Chennai',   type:'Pvt Ltd',   tribe:'W'  },
-  { name:'DataStream Analytics',  role:'Data & Analytics',      city:'Hyderabad', type:'Pvt Ltd',   tribe:'I'  }
+/* ══════════════════════════════════
+   DB
+══════════════════════════════════ */
+const DB=[
+  {name:'IPNOTEC Corp',role:'Platform & Network',city:'Bengaluru',type:'OPC',tribe:'I'},
+  {name:'TechNova Solutions',role:'Software & AI',city:'Bengaluru',type:'Pvt Ltd',tribe:'I'},
+  {name:'Quantum Ventures',role:'VC & Investment',city:'Mumbai',type:'Pvt Ltd',tribe:'V'},
+  {name:'BrandAxis Agency',role:'Digital Marketing',city:'Mumbai',type:'LLP',tribe:'B'},
+  {name:'GreenPath EV Charging',role:'EV Infrastructure',city:'Pune',type:'Startup',tribe:'G'},
+  {name:'SolarForge Energy',role:'Solar & Clean Energy',city:'Rajkot',type:'OPC',tribe:'G'},
+  {name:'Priya Reddy',role:'EdTech Founder',city:'Bengaluru',type:'Individual',tribe:'Y'},
+  {name:'Vedic Roots Foundation',role:'Culture & Heritage',city:'Varanasi',type:'Section 8',tribe:'O'},
+  {name:'CraftBharat Studio',role:'Traditional Crafts',city:'Jaipur',type:'Sole Prop',tribe:'O'},
+  {name:'PropNest Realty',role:'Real Estate',city:'Hyderabad',type:'Pvt Ltd',tribe:'R'},
+  {name:'FitForge Sports',role:'Sports & Fitness',city:'Bengaluru',type:'LLP',tribe:'R'},
+  {name:'Arjun Mehta (Private)',role:'Stealth Investment',city:'Delhi',type:'Investor',tribe:'BL'},
+  {name:'NomadByte Consulting',role:'Strategy & Tech',city:'Remote',type:'Sole Prop',tribe:'GR'},
+  {name:'Apollo Diagnostics AI',role:'HealthTech',city:'Chennai',type:'Pvt Ltd',tribe:'W'},
+  {name:'DataStream Analytics',role:'Data & Analytics',city:'Hyderabad',type:'Pvt Ltd',tribe:'I'}
 ];
 
-const GSTN_STATES = {'01':'Jammu & Kashmir','02':'Himachal Pradesh','03':'Punjab','04':'Chandigarh','05':'Uttarakhand','06':'Haryana','07':'Delhi','08':'Rajasthan','09':'Uttar Pradesh','10':'Bihar','18':'Assam','19':'West Bengal','20':'Jharkhand','21':'Odisha','22':'Chhattisgarh','23':'Madhya Pradesh','24':'Gujarat','27':'Maharashtra','29':'Karnataka','30':'Goa','32':'Kerala','33':'Tamil Nadu','34':'Puducherry','36':'Telangana','37':'Andhra Pradesh'};
-const ENTITY_CODES = {'P':'Individual / Sole Proprietorship','C':'Company (Pvt Ltd / OPC)','H':'HUF','F':'Firm / LLP / Partnership','B':'Body of Individuals','T':'Trust / Section 8 / NGO','A':'Association of Persons','G':'Government / PSU','L':'Local Authority'};
-const FAKE_NAMES = ['TECHBRIDGE SOLUTIONS','NEXUS INNOVATIONS','BHARAT SYSTEMS','PIONEER TECHNOLOGIES','APEX ENTERPRISES','HORIZON VENTURES','SUMMIT INDUSTRIES','DELTA PLATFORMS','BRIDGE CAPITAL','ASCENT NETWORK'];
-const BLOCKED = ['gmail.com','yahoo.com','outlook.com','hotmail.com','rediffmail.com','icloud.com','protonmail.com','live.com','aol.com'];
+const GSTN_STATES={'01':'Jammu & Kashmir','02':'Himachal Pradesh','03':'Punjab','04':'Chandigarh','05':'Uttarakhand','06':'Haryana','07':'Delhi','08':'Rajasthan','09':'Uttar Pradesh','10':'Bihar','18':'Assam','19':'West Bengal','20':'Jharkhand','21':'Odisha','22':'Chhattisgarh','23':'Madhya Pradesh','24':'Gujarat','27':'Maharashtra','29':'Karnataka','30':'Goa','32':'Kerala','33':'Tamil Nadu','34':'Puducherry','36':'Telangana','37':'Andhra Pradesh'};
+const ENTITY_CODES={'P':'Individual / Sole Proprietorship','C':'Company (Pvt Ltd / OPC)','H':'HUF','F':'Firm / LLP / Partnership','B':'Body of Individuals','T':'Trust / Section 8 / NGO','A':'Association of Persons','G':'Government / PSU','L':'Local Authority'};
+const FAKE_NAMES=['TECHBRIDGE SOLUTIONS','NEXUS INNOVATIONS','BHARAT SYSTEMS','PIONEER TECHNOLOGIES','APEX ENTERPRISES','HORIZON VENTURES','SUMMIT INDUSTRIES','DELTA PLATFORMS','BRIDGE CAPITAL','ASCENT NETWORK'];
+const BLOCKED_DOMAINS=['gmail.com','yahoo.com','outlook.com','hotmail.com','rediffmail.com','icloud.com','protonmail.com','live.com','aol.com','yahoo.in','googlemail.com'];
 
-/* ═══════════════ STATE ═══════════════ */
-let activeTribe = null; // null = all
-let emailOn=false, idChoice=null, pitchChoice=null, UP={}, rInt=null;
-let isDragging=false, trackRect=null;
+/* ══════════════════════════════════
+   STATE
+══════════════════════════════════ */
+let activeTribe=null,forkChoice=null,pitchChoice=null,UP={};
+let rIntInd=null,rIntBiz=null,isDragging=false,trackRect=null;
 
-/* ═══════════════ INIT ═══════════════ */
-document.addEventListener('DOMContentLoaded', () => {
-  buildTicks();
-  renderResults(DB);
-  setThumb(0); // start at left = ALL
-  updateSliderUI(null);
+/* ══════════════════════════════════
+   INIT
+══════════════════════════════════ */
+document.addEventListener('DOMContentLoaded',()=>{
+  buildTicks();renderResults(DB);setThumb(0);updateSliderUI(null);
 });
 
-/* ═══════════════ TICK LABELS ═══════════════ */
-function buildTicks() {
-  const wrap = document.getElementById('tick-labels');
-  wrap.innerHTML = TRIBES.map((t,i) =>
+/* ══════════════════════════════════
+   TICKS + SLIDER
+══════════════════════════════════ */
+function buildTicks(){
+  document.getElementById('tick-labels').innerHTML=TRIBES.map((t,i)=>
     `<div class="tick-lbl" id="tick-${i}" style="color:${t.color};">${t.code}</div>`
   ).join('');
 }
-
-/* ═══════════════ SLIDER DRAG ═══════════════ */
-function startDrag(e) {
-  e.preventDefault();
-  isDragging = true;
-  trackRect = document.getElementById('sl-track').getBoundingClientRect();
+function startDrag(e){
+  e.preventDefault();isDragging=true;
+  trackRect=document.getElementById('sl-track').getBoundingClientRect();
   moveDrag(e);
-  document.addEventListener('mousemove', moveDrag);
-  document.addEventListener('mouseup', stopDrag);
-  document.addEventListener('touchmove', moveDrag, {passive:false});
-  document.addEventListener('touchend', stopDrag);
+  document.addEventListener('mousemove',moveDrag);document.addEventListener('mouseup',stopDrag);
+  document.addEventListener('touchmove',moveDrag,{passive:false});document.addEventListener('touchend',stopDrag);
 }
-
-function moveDrag(e) {
-  if (!isDragging) return;
-  e.preventDefault();
-  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-  let pct = (clientX - trackRect.left) / trackRect.width;
-  pct = Math.max(0, Math.min(1, pct));
-
-  // Snap to tribe zones (10 equal zones)
-  const zoneW = 1 / TRIBES.length;
-  const zoneIdx = Math.min(Math.floor(pct / zoneW), TRIBES.length - 1);
-
-  // Centre thumb on zone
-  const snapPct = (zoneIdx + 0.5) / TRIBES.length;
-  setThumb(snapPct * 100);
-
-  const tribe = TRIBES[zoneIdx];
-  if (activeTribe !== tribe.id) {
-    activeTribe = tribe.id;
-    updateSliderUI(tribe);
-    applyFilters();
+function moveDrag(e){
+  if(!isDragging)return;e.preventDefault();
+  const cx=e.touches?e.touches[0].clientX:e.clientX;
+  let pct=(cx-trackRect.left)/trackRect.width;
+  pct=Math.max(0,Math.min(1,pct));
+  const zi=Math.min(Math.floor(pct/(1/TRIBES.length)),TRIBES.length-1);
+  setThumb(((zi+.5)/TRIBES.length)*100);
+  const t=TRIBES[zi];
+  if(activeTribe!==t.id){activeTribe=t.id;updateSliderUI(t);applyFilters();}
+}
+function stopDrag(){
+  isDragging=false;
+  document.removeEventListener('mousemove',moveDrag);document.removeEventListener('mouseup',stopDrag);
+  document.removeEventListener('touchmove',moveDrag);document.removeEventListener('touchend',stopDrag);
+}
+function setThumb(p){document.getElementById('sl-thumb').style.left=p+'%';}
+function updateSliderUI(tribe){
+  const pill=document.getElementById('sl-pill'),dot=document.getElementById('sl-dot'),
+        name=document.getElementById('sl-name'),tlbl=document.getElementById('res-tribe-lbl');
+  if(!tribe){
+    pill.style.color='var(--orange)';pill.style.borderColor='rgba(255,105,0,.3)';
+    dot.style.background='var(--orange)';name.textContent='ALL TRIBES';
+    tlbl.textContent='ALL TRIBES';tlbl.style.color='var(--orange)';
+    document.querySelectorAll('.tick-lbl').forEach(t=>t.classList.remove('active'));return;
   }
-}
-
-function stopDrag() {
-  isDragging = false;
-  document.removeEventListener('mousemove', moveDrag);
-  document.removeEventListener('mouseup', stopDrag);
-  document.removeEventListener('touchmove', moveDrag);
-  document.removeEventListener('touchend', stopDrag);
-}
-
-function setThumb(pct) {
-  document.getElementById('sl-thumb').style.left = pct + '%';
-}
-
-function updateSliderUI(tribe) {
-  const pill = document.getElementById('sl-pill');
-  const dot  = document.getElementById('sl-dot');
-  const name = document.getElementById('sl-name');
-  const tlbl = document.getElementById('res-tribe-lbl');
-
-  if (!tribe) {
-    const c = 'var(--orange)';
-    pill.style.color = c; pill.style.borderColor = 'rgba(255,105,0,.3)';
-    dot.style.background = c;
-    name.textContent = 'ALL TRIBES';
-    tlbl.textContent = 'ALL TRIBES'; tlbl.style.color = 'var(--orange)';
-    document.querySelectorAll('.tick-lbl').forEach(t => t.classList.remove('active'));
-    return;
-  }
-  pill.style.color = tribe.color;
-  pill.style.borderColor = tribe.color + '44';
-  dot.style.background = tribe.color;
-  name.textContent = tribe.code + ' — ' + tribe.label.toUpperCase();
-  tlbl.textContent = tribe.code + ' · ' + tribe.label;
-  tlbl.style.color = tribe.color;
-
-  document.querySelectorAll('.tick-lbl').forEach((t,i) => {
-    t.classList.toggle('active', TRIBES[i].id === tribe.id);
-    t.style.color = TRIBES[i].id === tribe.id ? TRIBES[i].color : 'var(--muted2)';
+  pill.style.color=tribe.color;pill.style.borderColor=tribe.color+'44';
+  dot.style.background=tribe.color;
+  name.textContent=tribe.code+' — '+tribe.label.toUpperCase();
+  tlbl.textContent=tribe.code+' · '+tribe.label;tlbl.style.color=tribe.color;
+  document.querySelectorAll('.tick-lbl').forEach((t,i)=>{
+    t.classList.toggle('active',TRIBES[i].id===tribe.id);
+    t.style.color=TRIBES[i].id===tribe.id?TRIBES[i].color:'var(--muted2)';
   });
-
-  // Update thumb border to tribe color
-  document.getElementById('sl-thumb').style.borderColor = tribe.color;
+  document.getElementById('sl-thumb').style.borderColor=tribe.color;
 }
 
-/* ═══════════════ SEARCH + FILTER ═══════════════ */
-function onSearch() {
-  const q = document.getElementById('s-inp').value.trim().toLowerCase();
-
-  // Auto-detect tribe from search query
-  if (q.length > 1) {
-    const match = TRIBES.find(t => t.keywords.some(k => q.includes(k) || k.includes(q)));
-    if (match && match.id !== activeTribe) {
-      activeTribe = match.id;
-      const idx = TRIBES.findIndex(t => t.id === match.id);
-      const snapPct = ((idx + 0.5) / TRIBES.length) * 100;
-      setThumb(snapPct);
-      updateSliderUI(match);
-    }
+/* ══════════════════════════════════
+   SEARCH + FILTER
+══════════════════════════════════ */
+function onSearch(){
+  const q=document.getElementById('s-inp').value.trim().toLowerCase();
+  if(q.length>1){
+    const m=TRIBES.find(t=>t.keywords.some(k=>q.includes(k)||k.includes(q)));
+    if(m&&m.id!==activeTribe){activeTribe=m.id;setThumb(((TRIBES.findIndex(t=>t.id===m.id)+.5)/TRIBES.length)*100);updateSliderUI(m);}
   }
   applyFilters();
 }
-
-function applyFilters() {
-  const q = document.getElementById('s-inp').value.trim().toLowerCase();
-  let filtered = DB.concat(); // copy
-
-  if (activeTribe) {
-    filtered = filtered.filter(n => n.tribe === activeTribe);
-  }
-  if (q) {
-    filtered = filtered.filter(n =>
-      [n.name, n.role, n.city, n.type].join(' ').toLowerCase().includes(q)
-    );
-  }
-  renderResults(filtered);
+function applyFilters(){
+  const q=document.getElementById('s-inp').value.trim().toLowerCase();
+  let f=DB.concat();
+  if(activeTribe)f=f.filter(n=>n.tribe===activeTribe);
+  if(q)f=f.filter(n=>[n.name,n.role,n.city,n.type].join(' ').toLowerCase().includes(q));
+  renderResults(f);
 }
-
-function tribeColor(id) {
-  return (TRIBES.find(t => t.id === id) || {color:'var(--orange)'}).color;
-}
-
-function renderResults(nodes) {
-  document.getElementById('res-count').textContent = nodes.length;
-  const list = document.getElementById('res-list');
-  if (!nodes.length) {
-    list.innerHTML = '<div class="no-res">// NO NODES MATCH — TRY ANOTHER SEARCH</div>';
-    return;
-  }
-  list.innerHTML = nodes.map(n => {
-    const c = tribeColor(n.tribe);
-    return `<div class="res-card" style="border-left-color:${c};">
+function tribeColor(id){return(TRIBES.find(t=>t.id===id)||{color:'var(--orange)'}).color;}
+function renderResults(nodes){
+  document.getElementById('res-count').textContent=nodes.length;
+  const list=document.getElementById('res-list');
+  if(!nodes.length){list.innerHTML='<div class="no-res">// NO NODES MATCH — TRY ANOTHER SEARCH</div>';return;}
+  list.innerHTML=nodes.map(n=>{
+    const c=tribeColor(n.tribe);
+    return`<div class="res-card" style="border-left-color:${c};">
       <div class="res-dot" style="background:${c};"></div>
-      <div class="res-main">
-        <div class="res-name">${n.name}</div>
-        <div class="res-meta">${n.role} · ${n.type}</div>
-      </div>
-      <div class="res-city">${n.city}</div>
-      <div class="res-arrow">↗</div>
+      <div class="res-main"><div class="res-name">${n.name}</div><div class="res-meta">${n.role} · ${n.type}</div></div>
+      <div class="res-city">${n.city}</div><div class="res-arrow">↗</div>
     </div>`;
   }).join('');
 }
 
-/* ═══════════════ TRIBE PREVIEW (onboarding) ═══════════════ */
-function previewTribe(val) {
-  const q = val.trim().toLowerCase();
-  const prev = document.getElementById('vib-preview');
-  if (q.length < 2) { prev.classList.remove('show'); UP.tribe = null; return; }
-  const match = TRIBES.find(t => t.keywords.some(k => q.includes(k) || k.includes(q.slice(0,4))));
-  if (match) {
-    document.getElementById('vp-swatch').style.background = match.color;
-    document.getElementById('vp-name').textContent = match.code + ' — ' + match.label;
-    document.getElementById('vp-name').style.color = match.color;
-    document.getElementById('vp-desc').textContent = match.label;
-    prev.style.borderColor = match.color + '44';
-    prev.style.background = match.color + '08';
-    prev.classList.add('show');
-    UP.tribe = match.id;
-  } else {
-    prev.classList.remove('show');
-    UP.tribe = null;
-  }
+/* ══════════════════════════════════
+   TRIBE PREVIEW
+══════════════════════════════════ */
+function previewTribe(val){
+  const q=val.trim().toLowerCase(),prev=document.getElementById('vib-preview');
+  if(q.length<2){prev.classList.remove('show');UP.tribe=null;return;}
+  const m=TRIBES.find(t=>t.keywords.some(k=>q.includes(k)||k.includes(q.slice(0,4))));
+  if(m){
+    document.getElementById('vp-swatch').style.background=m.color;
+    document.getElementById('vp-name').textContent=m.code+' — '+m.label;
+    document.getElementById('vp-name').style.color=m.color;
+    document.getElementById('vp-desc').textContent=m.label;
+    prev.style.borderColor=m.color+'44';prev.style.background=m.color+'08';
+    prev.classList.add('show');UP.tribe=m.id;
+  }else{prev.classList.remove('show');UP.tribe=null;}
 }
 
-/* ═══════════════ DARK / LIGHT ═══════════════ */
-function toggleMode() {
-  const h = document.documentElement;
-  const d = h.getAttribute('data-mode') === 'dark';
-  h.setAttribute('data-mode', d ? 'light' : 'dark');
-  document.getElementById('mode-lbl').textContent = d ? 'LIGHT' : 'DARK';
+/* ══════════════════════════════════
+   DARK / LIGHT
+══════════════════════════════════ */
+function toggleMode(){
+  const h=document.documentElement,d=h.getAttribute('data-mode')==='dark';
+  h.setAttribute('data-mode',d?'light':'dark');
+  document.getElementById('mode-lbl').textContent=d?'LIGHT':'DARK';
 }
 
-/* ═══════════════ MODAL ═══════════════ */
-function openJoin() { document.getElementById('modal-ov').classList.add('open'); }
-function closeJoin() { document.getElementById('modal-ov').classList.remove('open'); }
-function ovClick(e) { if (e.target === document.getElementById('modal-ov')) closeJoin(); }
-function showMs(id) {
-  document.querySelectorAll('.ms').forEach(s => s.classList.remove('active'));
+/* ══════════════════════════════════
+   MODAL
+══════════════════════════════════ */
+function openJoin(){document.getElementById('modal-ov').classList.add('open');}
+function closeJoin(){document.getElementById('modal-ov').classList.remove('open');}
+function ovClick(e){if(e.target===document.getElementById('modal-ov'))closeJoin();}
+function showMs(id){
+  document.querySelectorAll('.ms').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
 }
 
-function validatePhone(v) {
-  const c = v.replace(/[\s\-\(\)]/g,'');
-  const ok = /^(\+?\d{10,14})$/.test(c);
-  const s = document.getElementById('ph-st');
-  if (!c) { s.textContent=''; document.getElementById('ph-btn').disabled=true; return; }
-  if (ok) { s.className='fst ok'; s.textContent='✓ Valid number'; document.getElementById('ph-btn').disabled=false; }
-  else { s.className='fst err'; s.textContent='Enter a valid number with country code'; document.getElementById('ph-btn').disabled=true; }
+/* ══════════════════════════════════
+   FORK
+══════════════════════════════════ */
+function selectFork(c){
+  forkChoice=c;
+  document.getElementById('fork-phone').classList.toggle('sel',c==='phone');
+  document.getElementById('fork-email').classList.toggle('sel',c==='email');
+  document.getElementById('fork-btn').disabled=false;
 }
-function toggleEmailOpt() {
-  emailOn = !emailOn;
-  document.getElementById('em-tog').classList.toggle('on', emailOn);
-  document.getElementById('em-opt').style.display = emailOn ? 'block' : 'none';
+function proceedFork(){if(!forkChoice)return;showMs(forkChoice==='phone'?'ms-phone-ind':'ms-email-biz');}
+function toggleNotSure(){document.getElementById('not-sure-body').classList.toggle('open');}
+
+/* ══════════════════════════════════
+   INDIVIDUAL PATH
+══════════════════════════════════ */
+function validatePhoneInd(v){
+  const c=v.replace(/[\s\-\(\)]/g,''),ok=/^(\+?\d{10,14})$/.test(c),s=document.getElementById('ind-ph-st');
+  if(!c){s.textContent='';document.getElementById('ind-ph-btn').disabled=true;return;}
+  if(ok){s.className='fst ok';s.textContent='✓ Valid number';document.getElementById('ind-ph-btn').disabled=false;}
+  else{s.className='fst err';s.textContent='Enter a valid number with country code';document.getElementById('ind-ph-btn').disabled=true;}
 }
-function validateEmail(v) {
-  const s = document.getElementById('em-st');
-  if (!v) { s.textContent=''; return; }
-  const p = v.split('@');
-  if (p.length!==2||!p[1].includes('.')) { s.className='fst err'; s.textContent='Invalid email'; return; }
-  if (BLOCKED.includes(p[1].toLowerCase())) { s.className='fst err'; s.textContent='Personal domains not accepted'; return; }
-  s.className='fst ok'; s.textContent='✓ Company email accepted';
+function submitPhoneInd(){
+  UP.indPhone=document.getElementById('ind-ph-inp').value.trim();
+  document.getElementById('ind-otp-dest').textContent=UP.indPhone;
+  showMs('ms-otp-ind');startResendInd();setTimeout(focusOTPInd,200);
+  /* [BACKEND] POST /api/otp/send { phone: UP.indPhone, channel:'sms' } */
 }
-function submitPhone() {
-  UP.phone = document.getElementById('ph-inp').value.trim();
-  document.getElementById('otp-dest').textContent = UP.phone;
-  showMs('ms-otp'); startResend(); setTimeout(focusOTP, 200);
+function startResendInd(){
+  let t=30;const btn=document.getElementById('ind-resend-btn');
+  if(rIntInd)clearInterval(rIntInd);
+  btn.style.opacity='.4';btn.style.pointerEvents='none';
+  rIntInd=setInterval(()=>{t--;const el=document.getElementById('ind-r-timer');if(el)el.textContent=t;if(t<=0){clearInterval(rIntInd);btn.innerHTML='RESEND OTP';btn.style.opacity='1';btn.style.pointerEvents='auto';}},1000);
 }
-function startResend() {
-  let t = 30; const btn = document.getElementById('resend-btn');
-  if (rInt) clearInterval(rInt);
-  btn.style.opacity='.4'; btn.style.pointerEvents='none';
-  rInt = setInterval(() => {
-    t--; const el = document.getElementById('r-timer'); if (el) el.textContent = t;
-    if (t <= 0) { clearInterval(rInt); btn.innerHTML='RESEND OTP'; btn.style.opacity='1'; btn.style.pointerEvents='auto'; }
-  }, 1000);
+function resendOTPInd(){
+  resetOTPBoxes('iob');document.getElementById('ind-otp-h').value='';
+  document.getElementById('ind-otp-btn').disabled=true;
+  document.getElementById('ind-resend-btn').innerHTML='RESEND IN <span id="ind-r-timer">30</span>s';
+  startResendInd();setTimeout(focusOTPInd,100);
 }
-function resendOTP() {
-  for (let i=0;i<6;i++) { const o=document.getElementById('ob'+i); o.textContent='_'; o.className='ob'; }
-  document.getElementById('otp-h').value = '';
-  document.getElementById('otp-btn').disabled = true;
-  document.getElementById('resend-btn').innerHTML = 'RESEND IN <span id="r-timer">30</span>s';
-  startResend(); setTimeout(focusOTP, 100);
+function focusOTPInd(){document.getElementById('ind-otp-h').focus();}
+function handleOTPInd(v){
+  const d=v.replace(/\D/g,'').slice(0,6);
+  for(let i=0;i<6;i++){const o=document.getElementById('iob'+i);o.textContent=d[i]||'_';o.className='ob'+(d[i]?' filled':'')+(i===d.length&&d.length<6?' cur':'');}
+  document.getElementById('ind-otp-btn').disabled=d.length<6;
 }
-function focusOTP() { document.getElementById('otp-h').focus(); }
-function handleOTP(v) {
-  const d = v.replace(/\D/g,'').slice(0,6);
-  for (let i=0;i<6;i++) {
-    const o = document.getElementById('ob'+i);
-    o.textContent = d[i]||'_';
-    o.className = 'ob' + (d[i]?' filled':'') + (i===d.length&&d.length<6?' cur':'');
+function verifyOTPInd(){
+  /* [BACKEND] POST /api/otp/verify { phone: UP.indPhone, otp } → { valid } */
+  if(document.getElementById('ind-otp-h').value.replace(/\D/g,'')==='624159'){
+    showMsFuture();
+  }else{shakeOTP('iob');}
+}
+
+/* ══════════════════════════════════
+   FUTURE SCREEN — ROSE GOLD
+══════════════════════════════════ */
+function showMsFuture(){
+  showMs('ms-future');
+  const booked=Math.floor(Math.random()*200)+680;
+  const remaining=1001-booked;
+  const pct=((booked/1001)*100).toFixed(1);
+  document.getElementById('rg-seat-num').textContent=booked;
+  document.getElementById('rg-remaining').textContent=remaining+' REMAINING';
+  document.getElementById('rg-btn-sub').textContent=booked+' / 1001 BOOKED · ₹1001';
+  const fill=document.getElementById('rg-fill');
+  fill.style.width='0%';
+  setTimeout(()=>{fill.style.width=pct+'%';},80);
+}
+
+function buyTicket(){
+  playEVSound();
+  spawnRGParticles();
+  /* [BACKEND] POST /api/individual/reserve { phone: UP.indPhone }
+     → { token } then redirect with ?token=xxx so ipnotec.vip pre-fills phone */
+  setTimeout(()=>window.open('https://www.ipnotec.vip','_blank'),600);
+}
+
+function playEVSound(){
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    const t=ctx.currentTime;
+    const tones=[
+      [140,0,.0,.9,.06,'sine'],[280,.05,0,.85,.04,'sine'],
+      [420,.1,0,.8,.03,'sine'],[700,.22,0,.7,.05,'triangle'],
+      [1100,.36,0,.55,.04,'sine'],[1800,.48,0,.4,.03,'sine'],
+      [3000,.58,0,.28,.02,'sine']
+    ];
+    tones.forEach(([f,start,_,dur,gain,type])=>{
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.type=type;
+      o.frequency.setValueAtTime(f,t+start);
+      o.frequency.exponentialRampToValueAtTime(f*2.4,t+start+dur*.55);
+      g.gain.setValueAtTime(0,t+start);
+      g.gain.linearRampToValueAtTime(gain,t+start+.04);
+      g.gain.exponentialRampToValueAtTime(.001,t+start+dur);
+      o.connect(g);g.connect(ctx.destination);
+      o.start(t+start);o.stop(t+start+dur+.05);
+    });
+    const buf=ctx.createBuffer(1,ctx.sampleRate*.35,ctx.sampleRate);
+    const data=buf.getChannelData(0);
+    for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.max(0,1-i/data.length)*.009;
+    const src=ctx.createBufferSource(),gn=ctx.createGain();
+    src.buffer=buf;gn.gain.setValueAtTime(.35,t);gn.gain.exponentialRampToValueAtTime(.001,t+.35);
+    src.connect(gn);gn.connect(ctx.destination);src.start();
+  }catch(e){}
+}
+
+function spawnRGParticles(){
+  const zone=document.getElementById('rg-pzone');
+  const btn=document.getElementById('rg-btn');
+  const bw=btn.offsetWidth;
+  const colors=['#C49A8A','#E8CABF','#D4B8A0','#A07060','#F0D8CC'];
+  for(let i=0;i<18;i++){
+    const p=document.createElement('div');
+    p.className='rg-particle';
+    const size=Math.random()*6+2;
+    const x=Math.random()*bw;
+    const dy=40+Math.random()*30;
+    const dur=.6+Math.random()*.7;
+    p.style.cssText=`left:${x}px;top:-${btn.offsetHeight+4}px;width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random()*colors.length)]};animation:rgParticle ${dur}s ease forwards;animation-delay:${Math.random()*.15}s;`;
+    zone.appendChild(p);
+    setTimeout(()=>p.remove(),1600);
   }
-  document.getElementById('otp-btn').disabled = d.length < 6;
 }
-function verifyOTP() {
-  if (document.getElementById('otp-h').value.replace(/\D/g,'') === '624159') { showMs('ms-identity'); }
-  else { for (let i=0;i<6;i++) { const o=document.getElementById('ob'+i); o.style.borderColor='rgba(239,68,68,.6)'; setTimeout(()=>{o.style.borderColor='';},1200); } }
+
+/* ══════════════════════════════════
+   BUSINESS PATH
+══════════════════════════════════ */
+function validateEmailBiz(v){
+  const s=document.getElementById('biz-em-st');
+  if(!v){s.textContent='';document.getElementById('biz-em-btn').disabled=true;return;}
+  const p=v.split('@');
+  if(p.length!==2||!p[1].includes('.')){s.className='fst err';s.textContent='Invalid email address';document.getElementById('biz-em-btn').disabled=true;return;}
+  if(BLOCKED_DOMAINS.includes(p[1].toLowerCase())){s.className='fst err';s.textContent='Personal email domains are not accepted';document.getElementById('biz-em-btn').disabled=true;return;}
+  s.className='fst ok';s.textContent='✓ Corporate domain accepted';document.getElementById('biz-em-btn').disabled=false;UP.bizEmail=v;
 }
-function selId(t) {
-  idChoice = t;
-  document.getElementById('id-reg').classList.toggle('sel', t==='reg');
-  document.getElementById('id-ind').classList.toggle('sel', t==='ind');
-  document.getElementById('id-btn').disabled = false;
+function submitEmailBiz(){
+  UP.bizEmail=document.getElementById('biz-em-inp').value.trim();
+  document.getElementById('biz-otp-dest').textContent=UP.bizEmail;
+  showMs('ms-email-otp');startResendBiz();setTimeout(focusOTPBiz,200);
+  /* [BACKEND] POST /api/otp/send { email: UP.bizEmail, channel:'email' } */
 }
-function proceedId() { if (!idChoice) return; showMs(idChoice==='reg'?'ms-gstn':'ms-vip'); }
-function lookupGSTN(val) {
-  const g = val.toUpperCase().trim();
-  document.getElementById('gstn-inp').value = g;
-  const st=document.getElementById('gstn-st'), pre=document.getElementById('gstn-pre'), btn=document.getElementById('gstn-btn');
-  if (g.length<2) { st.textContent=''; pre.classList.remove('show'); btn.disabled=true; return; }
-  if (g.length<15) { st.className='fst'; st.style.color='var(--muted)'; st.textContent=g.length+'/15…'; pre.classList.remove('show'); btn.disabled=true; return; }
-  const sc=g.slice(0,2), state=GSTN_STATES[sc];
-  if (!state) { st.className='fst err'; st.textContent='Invalid state code'; pre.classList.remove('show'); btn.disabled=true; return; }
-  const pan=g.slice(2,12), ec=pan[3];
-  const etype = ENTITY_CODES[ec]||'Company (Pvt Ltd)';
-  const tname = FAKE_NAMES[pan.charCodeAt(0)%FAKE_NAMES.length]+' '+pan.slice(-3).toUpperCase();
-  const dd=('0'+Math.ceil(Math.random()*28)).slice(-2), mm=('0'+Math.ceil(Math.random()*12)).slice(-2), yy=2018+Math.floor(Math.random()*6);
-  st.className='fst ok'; st.textContent='✓ GSTIN verified · Active';
+function startResendBiz(){
+  let t=30;const btn=document.getElementById('biz-resend-btn');
+  if(rIntBiz)clearInterval(rIntBiz);
+  btn.style.opacity='.4';btn.style.pointerEvents='none';
+  rIntBiz=setInterval(()=>{t--;const el=document.getElementById('biz-r-timer');if(el)el.textContent=t;if(t<=0){clearInterval(rIntBiz);btn.innerHTML='RESEND CODE';btn.style.opacity='1';btn.style.pointerEvents='auto';}},1000);
+}
+function resendOTPBiz(){
+  resetOTPBoxes('bob');document.getElementById('biz-otp-h').value='';
+  document.getElementById('biz-otp-btn').disabled=true;
+  document.getElementById('biz-resend-btn').innerHTML='RESEND IN <span id="biz-r-timer">30</span>s';
+  startResendBiz();setTimeout(focusOTPBiz,100);
+}
+function focusOTPBiz(){document.getElementById('biz-otp-h').focus();}
+function handleOTPBiz(v){
+  const d=v.replace(/\D/g,'').slice(0,6);
+  for(let i=0;i<6;i++){const o=document.getElementById('bob'+i);o.textContent=d[i]||'_';o.className='ob'+(d[i]?' filled':'')+(i===d.length&&d.length<6?' cur':'');}
+  document.getElementById('biz-otp-btn').disabled=d.length<6;
+}
+function verifyOTPBiz(){
+  /* [BACKEND] POST /api/otp/verify { email: UP.bizEmail, otp } → { valid } */
+  if(document.getElementById('biz-otp-h').value.replace(/\D/g,'')==='624159'){showMs('ms-gstn');}
+  else{shakeOTP('bob');}
+}
+function lookupGSTN(val){
+  const g=val.toUpperCase().trim();document.getElementById('gstn-inp').value=g;
+  const st=document.getElementById('gstn-st'),pre=document.getElementById('gstn-pre'),btn=document.getElementById('gstn-btn');
+  if(g.length<2){st.textContent='';pre.classList.remove('show');btn.disabled=true;return;}
+  if(g.length<15){st.className='fst';st.style.color='var(--muted)';st.textContent=g.length+'/15…';pre.classList.remove('show');btn.disabled=true;return;}
+  /* [BACKEND] GET https://apisetu.gov.in/gstn/v3/taxpayerDetails?gstin={g} */
+  const sc=g.slice(0,2),state=GSTN_STATES[sc];
+  if(!state){st.className='fst err';st.textContent='Invalid state code — check first 2 digits';pre.classList.remove('show');btn.disabled=true;return;}
+  const pan=g.slice(2,12),ec=pan[3],etype=ENTITY_CODES[ec]||'Company (Pvt Ltd)';
+  const tname=FAKE_NAMES[pan.charCodeAt(0)%FAKE_NAMES.length]+' '+pan.slice(-3).toUpperCase();
+  const dd=('0'+Math.ceil(Math.random()*28)).slice(-2),mm=('0'+Math.ceil(Math.random()*12)).slice(-2),yy=2018+Math.floor(Math.random()*6);
+  st.className='fst ok';st.textContent='✓ GSTIN verified · Active';
   pre.classList.add('show');
-  pre.innerHTML = `<div class="gp-row"><span class="gp-k">TRADE NAME</span><span class="gp-v">${tname}</span></div><div class="gp-row"><span class="gp-k">ENTITY TYPE</span><span class="gp-v">${etype}</span></div><div class="gp-row"><span class="gp-k">STATE</span><span class="gp-v">${state}</span></div><div class="gp-row"><span class="gp-k">PAN</span><span class="gp-v">${pan}</span></div><div class="gp-row"><span class="gp-k">STATUS</span><span class="gp-ok">● ACTIVE</span></div><div class="gp-row"><span class="gp-k">REG DATE</span><span class="gp-v">${dd}/${mm}/${yy}</span></div>`;
-  UP.gstn=g; UP.tradeName=tname; UP.etype=etype; UP.state=state; btn.disabled=false;
+  pre.innerHTML=`<div class="gp-row"><span class="gp-k">TRADE NAME</span><span class="gp-v">${tname}</span></div><div class="gp-row"><span class="gp-k">ENTITY TYPE</span><span class="gp-v">${etype}</span></div><div class="gp-row"><span class="gp-k">STATE</span><span class="gp-v">${state}</span></div><div class="gp-row"><span class="gp-k">PAN</span><span class="gp-v">${pan}</span></div><div class="gp-row"><span class="gp-k">STATUS</span><span class="gp-ok">● ACTIVE</span></div><div class="gp-row"><span class="gp-k">REG DATE</span><span class="gp-v">${dd}/${mm}/${yy}</span></div>`;
+  UP.gstn=g;UP.tradeName=tname;UP.etype=etype;UP.state=state;btn.disabled=false;
 }
-function submitGSTN() {
-  const r = document.getElementById('gstn-rep').value.trim();
-  if (!r) { document.getElementById('gstn-rep').focus(); return; }
-  UP.repName = r;
-  showMs('ms-pitch');
+function submitGSTN(){
+  const r=document.getElementById('gstn-rep').value.trim();
+  if(!r){document.getElementById('gstn-rep').focus();return;}
+  UP.repName=r;showMs('ms-pitch');
 }
-function selPitch(v) {
-  pitchChoice = v;
-  document.getElementById('pitch-y').classList.toggle('sel', v===true);
-  document.getElementById('pitch-n').classList.toggle('sel', v===false);
-  document.getElementById('pitch-btn').disabled = false;
+function selPitch(v){
+  pitchChoice=v;
+  document.getElementById('pitch-y').classList.toggle('sel',v===true);
+  document.getElementById('pitch-n').classList.toggle('sel',v===false);
+  document.getElementById('pitch-btn').disabled=false;
 }
-function proceedPitch() { if (pitchChoice===null) return; if (pitchChoice) showMs('ms-phil'); else submitFinal(); }
-function submitFinal() {
-  const tribe = UP.tribe || 'I';
-  const tc = tribeColor(tribe);
-  const node = { name:UP.tradeName||UP.repName||'New Node', role:UP.etype||'Business', city:UP.state||'India', type:'Verified', tribe:tribe };
+function proceedPitch(){if(pitchChoice===null)return;if(pitchChoice)showMs('ms-phil');else submitFinalBiz();}
+function submitFinalBiz(){
+  const tribe=UP.tribe||'I',tc=tribeColor(tribe);
+  const node={name:UP.tradeName||UP.repName||'New Node',role:UP.etype||'Business',city:UP.state||'India',type:'Verified',tribe:tribe};
   DB.unshift(node);
-  document.getElementById('succ-sub').innerHTML = `<strong style="color:${tc};">${node.name}</strong> is now live on the NOiseless Network.`;
-  document.getElementById('succ-node').innerHTML = `<span style="width:8px;height:8px;border-radius:1px;background:${tc};display:inline-block;"></span>&nbsp;&nbsp;${node.name}&nbsp;·&nbsp;${node.city}`;
+  document.getElementById('succ-sub').innerHTML=`<strong style="color:${tc};">${node.name}</strong> is now live on the NOiseless Network.`;
+  document.getElementById('succ-node').innerHTML=`<span style="width:8px;height:8px;border-radius:1px;background:${tc};display:inline-block;"></span>&nbsp;&nbsp;${node.name}&nbsp;·&nbsp;${node.city}`;
   showMs('ms-success');
+  /* [BACKEND] POST /api/business/register {
+       email: UP.bizEmail, gstin: UP.gstn, tradeName: UP.tradeName,
+       entityType: UP.etype, state: UP.state, repName: UP.repName,
+       tribe: UP.tribe, deckUrl: document.getElementById('deck-url')?.value||null
+     } → { nodeId, slug, verifiedAt } */
 }
-function closeSuccess() { closeJoin(); applyFilters(); }
+function closeSuccess(){closeJoin();applyFilters();}
+
+/* ══════════════════════════════════
+   SHARED OTP HELPERS
+══════════════════════════════════ */
+function resetOTPBoxes(p){for(let i=0;i<6;i++){const o=document.getElementById(p+i);o.textContent='_';o.className='ob';}}
+function shakeOTP(p){for(let i=0;i<6;i++){const o=document.getElementById(p+i);o.style.borderColor='rgba(239,68,68,.6)';setTimeout(()=>{o.style.borderColor='';},1200);}}
 </script>
 </body>
 </html>
